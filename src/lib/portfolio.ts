@@ -52,6 +52,13 @@ export type Project = {
   category: ProjectCategory;
   image: string;
   gallery: string[];
+  details?: {
+    location?: string;
+    surface?: string;
+    year?: string;
+    typology?: string;
+    description?: string;
+  };
 };
 
 export const projects: Project[] = [

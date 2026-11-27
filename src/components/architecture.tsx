@@ -12,6 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
+  ZoomIn,
   Mail,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -580,19 +581,22 @@ export function StudioSection({ full = false }: { full?: boolean }) {
 }
 
 export function ProjectItem({ project, index = 0 }: { project: Project; index?: number }) {
+  const [slide, setSlide] = useState<number | null>(null);
+  const gallery = [project.image, ...project.gallery];
+
   return (
     <Reveal className="project-item" delay={index * 0.07}>
-      <Link
+      <button
+        type="button"
         className="project-image-link"
-        to="/proyectos/$slug"
-        params={{ slug: project.slug }}
-        aria-label={`Ver proyecto ${project.name}`}
+        aria-label={`Ampliar imágenes de ${project.name}`}
+        onClick={() => setSlide(0)}
       >
         <img src={project.image} alt={project.name} width={1440} height={1088} loading="lazy" />
         <span className="image-arrow">
-          <ArrowUpRight size={20} />
+          <ZoomIn size={20} />
         </span>
-      </Link>
+      </button>
       <div className="project-info">
         <div>
           <h3>
@@ -608,6 +612,12 @@ export function ProjectItem({ project, index = 0 }: { project: Project; index?: 
           <span className="inline-block mt-2">DISEÑO & ESPACIO</span>
         </div>
       </div>
+      <ProjectLightbox
+        projectName={project.name}
+        images={gallery}
+        index={slide}
+        onIndexChange={setSlide}
+      />
     </Reveal>
   );
 }
@@ -855,6 +865,7 @@ export function PortfolioCategoryPage({
 export function ProjectDetail({ project }: { project: Project }) {
   const [slide, setSlide] = useState<number | null>(null);
   const gallery = [project.image, ...project.gallery];
+  const hasPropertyDetails = project.category === "Viviendas" || project.category === "Proyectos";
   const collectionRoute = {
     Viviendas: "/viviendas",
     Proyectos: "/proyectos",
@@ -862,21 +873,6 @@ export function ProjectDetail({ project }: { project: Project }) {
     Interiores: "/interiores",
     MADesign: "/madesign",
   } satisfies Record<ProjectCategory, NavTo>;
-  useEffect(() => {
-    if (slide === null) return;
-    const old = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") setSlide((s) => (s === null ? null : (s + 1) % gallery.length));
-      if (e.key === "ArrowLeft")
-        setSlide((s) => (s === null ? null : (s - 1 + gallery.length) % gallery.length));
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = old;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [slide, gallery.length]);
   return (
     <SiteShell>
       <article className="inner-page section">
@@ -889,24 +885,41 @@ export function ProjectDetail({ project }: { project: Project }) {
           <h1 className="page-title">{project.name}</h1>
           <p className="eyebrow mt-6 mb-10">{project.category.toUpperCase()}</p>
         </div>
-        <img
-          className="detail-cover"
-          src={project.image}
-          alt={project.name}
-          width={1920}
-          height={1088}
-        />
+        <button
+          type="button"
+          className="detail-cover-trigger"
+          aria-label={`Ampliar imagen principal de ${project.name}`}
+          onClick={() => setSlide(0)}
+        >
+          <img
+            className="detail-cover"
+            src={project.image}
+            alt={project.name}
+            width={1920}
+            height={1088}
+          />
+        </button>
         <div className="page-width">
-          <dl className="detail-data">
-            <div>
-              <dt>COLECCIÓN</dt>
-              <dd>{project.category}</dd>
-            </div>
-            <div>
-              <dt>IMÁGENES</dt>
-              <dd>{gallery.length}</dd>
-            </div>
-          </dl>
+          {hasPropertyDetails && (
+            <dl className="detail-data">
+              <div>
+                <dt>UBICACIÓN</dt>
+                <dd>{project.details?.location || "A completar"}</dd>
+              </div>
+              <div>
+                <dt>SUPERFICIE</dt>
+                <dd>{project.details?.surface || "A completar"}</dd>
+              </div>
+              <div>
+                <dt>AÑO</dt>
+                <dd>{project.details?.year || "A completar"}</dd>
+              </div>
+              <div>
+                <dt>TIPOLOGÍA</dt>
+                <dd>{project.details?.typology || "A completar"}</dd>
+              </div>
+            </dl>
+          )}
           {project.gallery.length > 0 && (
             <div className="detail-gallery">
               {project.gallery.map((image, i) => (
@@ -928,52 +941,99 @@ export function ProjectDetail({ project }: { project: Project }) {
               ))}
             </div>
           )}
+          {hasPropertyDetails && (
+            <section className="project-description">
+              <div className="eyebrow">INFORMACIÓN DEL PROYECTO</div>
+              <p className="section-copy">
+                {project.details?.description ||
+                  "La información de este proyecto se completará próximamente."}
+              </p>
+            </section>
+          )}
         </div>
       </article>
       <ContactSection />
-      <Dialog
-        open={slide !== null}
-        onOpenChange={(open) => {
-          if (!open) setSlide(null);
-        }}
-      >
-        <DialogContent fullscreen showCloseButton={false}>
-          <DialogTitle className="sr-only">Galería de {project.name}</DialogTitle>
-          <DialogDescription className="sr-only">Imágenes conceptuales ampliadas</DialogDescription>
-          {slide !== null && (
-            <div className="lightbox">
-              <Button
-                variant="floating"
-                className="lightbox-close"
-                aria-label="Cerrar galería"
-                onClick={() => setSlide(null)}
-              >
-                <X />
-              </Button>
-              <Button
-                variant="floating"
-                className="lightbox-prev"
-                aria-label="Imagen anterior"
-                onClick={() => setSlide((slide - 1 + gallery.length) % gallery.length)}
-              >
-                <ChevronLeft />
-              </Button>
-              <img src={gallery[slide]} alt={`${project.name}, vista ${slide + 1}`} />
-              <Button
-                variant="floating"
-                className="lightbox-next"
-                aria-label="Imagen siguiente"
-                onClick={() => setSlide((slide + 1) % gallery.length)}
-              >
-                <ChevronRight />
-              </Button>
-              <div className="lightbox-count">
-                {slide + 1} / {gallery.length}
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+      <ProjectLightbox
+        projectName={project.name}
+        images={gallery}
+        index={slide}
+        onIndexChange={setSlide}
+      />
     </SiteShell>
+  );
+}
+
+function ProjectLightbox({
+  projectName,
+  images,
+  index,
+  onIndexChange,
+}: {
+  projectName: string;
+  images: string[];
+  index: number | null;
+  onIndexChange: (index: number | null) => void;
+}) {
+  useEffect(() => {
+    if (index === null) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowRight") onIndexChange((index + 1) % images.length);
+      if (event.key === "ArrowLeft") {
+        onIndexChange((index - 1 + images.length) % images.length);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [images.length, index, onIndexChange]);
+
+  return (
+    <Dialog
+      open={index !== null}
+      onOpenChange={(open) => {
+        if (!open) onIndexChange(null);
+      }}
+    >
+      <DialogContent fullscreen showCloseButton={false}>
+        <DialogTitle className="sr-only">Galería de {projectName}</DialogTitle>
+        <DialogDescription className="sr-only">Imagen ampliada de {projectName}</DialogDescription>
+        {index !== null && (
+          <div className="lightbox">
+            <Button
+              variant="floating"
+              className="lightbox-close"
+              aria-label="Cerrar galería"
+              onClick={() => onIndexChange(null)}
+            >
+              <X />
+            </Button>
+            <Button
+              variant="floating"
+              className="lightbox-prev"
+              aria-label="Imagen anterior"
+              onClick={() => onIndexChange((index - 1 + images.length) % images.length)}
+            >
+              <ChevronLeft />
+            </Button>
+            <img src={images[index]} alt={`${projectName}, vista ${index + 1}`} />
+            <Button
+              variant="floating"
+              className="lightbox-next"
+              aria-label="Imagen siguiente"
+              onClick={() => onIndexChange((index + 1) % images.length)}
+            >
+              <ChevronRight />
+            </Button>
+            <div className="lightbox-count">
+              {index + 1} / {images.length}
+            </div>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }
