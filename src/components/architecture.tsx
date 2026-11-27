@@ -19,13 +19,13 @@ import { Button } from "@/components/ui/button";
 import logo from "@/assets/LOGO 2025.jpg";
 import {
   projectsForCategory,
-  horizon,
-  interior,
-  patio,
+  heroImage,
+  renovationImage,
+  studioImage,
   type Project,
   type ProjectCategory,
 } from "@/lib/portfolio";
-import { contactConfig, createConsultationLink } from "@/lib/contact";
+import { contactConfig, createWhatsAppConsultationLink } from "@/lib/contact";
 
 type NavTo =
   | "/"
@@ -441,8 +441,8 @@ export function Hero() {
       <section className="hero" aria-label="MA Arquitecta — Arquitectura e interiorismo">
         <img
           className="hero-image"
-          src={horizon}
-          alt="Referencia visual de vivienda contemporánea de hormigón y vidrio junto a un espejo de agua"
+          src={heroImage}
+          alt="Fachada de la vivienda Lote 610"
           width={1920}
           height={1088}
           fetchPriority="high"
@@ -528,13 +528,13 @@ export function StudioSection({ full = false }: { full?: boolean }) {
         <Reveal>
           <img
             className="studio-image"
-            src={interior}
-            alt="Referencia de interior contemporáneo, luz natural y materiales nobles"
+            src={studioImage}
+            alt="Cocina con isla de un proyecto de interiorismo"
             width={1440}
             height={1088}
             loading="lazy"
           />
-          <p className="studio-caption">MATERIALIDAD, LUZ Y ESPACIO · IMAGEN CONCEPTUAL</p>
+          <p className="studio-caption">INTERIORISMO · COCINA CON ISLA</p>
         </Reveal>
         <Reveal className="studio-text" delay={0.15}>
           <div className="eyebrow">01 / EL ESTUDIO</div>
@@ -653,8 +653,8 @@ export function RenovationSection({ full = false }: { full?: boolean }) {
         <Reveal>
           <Link to="/proyectos/$slug" params={{ slug: "refacciones-ampliaciones" }}>
             <img
-              src={interior}
-              alt="Propuesta conceptual de renovación interior con madera, travertino y luz natural"
+              src={renovationImage}
+              alt="Fachada de vivienda puesta en valor"
               loading="lazy"
               width={1440}
               height={1088}
@@ -683,10 +683,6 @@ export function RenovationSection({ full = false }: { full?: boolean }) {
               EXPLORAR {full ? "LA PROPUESTA" : "REFACCIONES"} <ArrowUpRight />
             </Link>
           </Button>
-          <p className="reference-note">
-            Imagen de referencia conceptual. Las obras y fotografías de antes y después se
-            incorporarán al recibir el material original.
-          </p>
         </Reveal>
       </div>
     </section>
@@ -709,7 +705,8 @@ export function ContactSection() {
             Contanos qué estás imaginando. Estamos para ayudarte a hacerlo realidad.
           </p>
           <p className="reference-note">
-            La recepción de consultas se activará al confirmar el email oficial del estudio.
+            Se abrirá WhatsApp con los datos de tu consulta. Revisá el mensaje y presioná Enviar
+            para completar el envío.
           </p>
         </Reveal>
         <Reveal delay={0.1}>
@@ -721,16 +718,12 @@ export function ContactSection() {
               const values = Object.fromEntries(
                 [...data.entries()].map(([k, v]) => [k, String(v)]),
               );
-              const link = createConsultationLink(contactConfig.email, values);
-              if (link) {
-                window.location.href = link;
-                setStatus(
-                  "Se abrió tu aplicación de correo con la consulta. Revisá el mensaje y enviálo desde allí.",
-                );
-              } else
-                setStatus(
-                  "La consulta no fue enviada. Falta confirmar el email del estudio para habilitar la recepción.",
-                );
+              const link = createWhatsAppConsultationLink(contactConfig.whatsapp, values);
+              if (!link) {
+                setStatus("No se pudo preparar WhatsApp. Volvé a intentarlo más tarde.");
+                return;
+              }
+              window.location.href = link;
             }}
           >
             <div className="field">

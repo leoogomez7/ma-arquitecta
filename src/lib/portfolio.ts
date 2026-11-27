@@ -1,7 +1,3 @@
-import horizon from "@/assets/casa-horizonte.jpg";
-import patio from "@/assets/casa-patio.jpg";
-import trees from "@/assets/casa-arboles.jpg";
-import interior from "@/assets/interior.jpg";
 import fachadaPuestaEnValor from "@/assets/FACHADA PUESTA EN VALOR/Vivienda Azopardo.png";
 import fachadaPuestaEnValorInterior from "@/assets/FACHADA PUESTA EN VALOR/IMG-20240503-WA0015.jpg";
 import fachadaPuestaEnValorExterior from "@/assets/FACHADA PUESTA EN VALOR/IMG_20240628_180121_273.jpg";
@@ -46,7 +42,7 @@ import adrogueObra from "@/assets/OBRA ADROGUE/WhatsApp Image 2025-11-20 at 14.0
 import viviendaCaba from "@/assets/PROYECTO CABA/11-11.png";
 import lote1079 from "@/assets/PROYECTO SL/lote 379 vista lateral izquierda.jpg";
 
-export { horizon, patio, trees, interior };
+export { lote610 as heroImage, cocinaIsla as studioImage, fachadaPuestaEnValor as renovationImage };
 
 export type ProjectCategory = "Viviendas" | "Proyectos" | "Refacciones" | "Interiores" | "MADesign";
 
@@ -182,8 +178,8 @@ export const projects: Project[] = [
     slug: "refacciones-ampliaciones",
     name: "Refacciones y ampliaciones",
     category: "Refacciones",
-    image: interior,
-    gallery: [patio],
+    image: fachadaPuestaEnValor,
+    gallery: [fachadaPuestaEnValorInterior, fachadaPuestaEnValorExterior],
   },
 ];
 

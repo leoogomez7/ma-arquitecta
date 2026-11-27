@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { projectsForCategory } from "@/lib/portfolio";
-import { createConsultationLink } from "@/lib/contact";
+import { contactConfig, createWhatsAppConsultationLink } from "@/lib/contact";
 describe("Portfolio collections", () => {
   it("lists the homes in the requested order with matching local images", () => {
     const homes = projectsForCategory("Viviendas");
@@ -40,12 +40,29 @@ describe("Portfolio collections", () => {
   });
 });
 describe("Real contact destinations", () => {
-  it("does not prepare a fake submission without a recipient", () => {
-    expect(createConsultationLink("", { Nombre: "Ana" })).toBeNull();
+  it("uses the supplied WhatsApp number and includes all completed consultation fields", () => {
+    const link = createWhatsAppConsultationLink(contactConfig.whatsapp, {
+      "Nombre y apellido": "Ana Pérez",
+      Email: "ana@example.com",
+      "Tipo de proyecto": "Vivienda nueva",
+      Ubicación: "",
+      Mensaje: "Quiero construir una casa",
+    });
+
+    expect(link).toContain("https://wa.me/5491136390201?text=");
+    const message = decodeURIComponent(link!.split("?text=")[1]);
+    expect(message).toContain("Nombre y apellido: Ana Pérez");
+    expect(message).toContain("Email: ana@example.com");
+    expect(message).toContain("Tipo de proyecto: Vivienda nueva");
+    expect(message).toContain("Mensaje: Quiero construir una casa");
+    expect(message).not.toContain("Ubicación:");
   });
-  it("prepares the provided real email with the consultation", () => {
-    expect(createConsultationLink("estudio@example.com", { Nombre: "Ana" })).toBe(
-      "mailto:estudio@example.com?subject=Consulta%20de%20proyecto%20%E2%80%94%20MA%20Arquitecta&body=Nombre%3A%20Ana",
-    );
+
+  it("does not prepare a WhatsApp link without a recipient", () => {
+    expect(createWhatsAppConsultationLink("", { Nombre: "Ana" })).toBeNull();
+  });
+
+  it("sets the requested Instagram profile", () => {
+    expect(contactConfig.instagram).toBe("https://www.instagram.com/madesign.arq/");
   });
 });
