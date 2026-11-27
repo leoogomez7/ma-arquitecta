@@ -5,7 +5,6 @@ import {
   StudioSection,
   HomesSection,
   RenovationSection,
-  MethodSection,
   ContactSection,
 } from "@/components/architecture";
 import { pageMeta } from "@/lib/portfolio";
@@ -25,7 +24,6 @@ function Index() {
       <StudioSection />
       <HomesSection />
       <RenovationSection />
-      <MethodSection />
       <ContactSection />
     </SiteShell>
   );

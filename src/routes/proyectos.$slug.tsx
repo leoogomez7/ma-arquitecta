@@ -10,7 +10,7 @@ export const Route = createFileRoute("/proyectos/$slug")({
   head: ({ loaderData }) =>
     pageMeta(
       loaderData?.name ?? "Proyecto no disponible",
-      loaderData?.description ?? "El proyecto solicitado no está disponible.",
+      `Imágenes del portfolio de ${loaderData?.name ?? "MA Arquitecta"}.`,
     ),
   component: Detail,
 });

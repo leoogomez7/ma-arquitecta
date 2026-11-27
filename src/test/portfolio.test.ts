@@ -1,19 +1,42 @@
 import { describe, expect, it } from "vitest";
-import { filterProjects } from "@/lib/portfolio";
+import { projectsForCategory } from "@/lib/portfolio";
 import { createConsultationLink } from "@/lib/contact";
-describe("Portfolio filters", () => {
-  it("shows the three reference homes for Viviendas", () => {
-    expect(filterProjects("Viviendas").map((p) => p.name)).toEqual([
-      "Casa Patio",
-      "Casa Entre Árboles",
-      "Casa Horizonte",
+describe("Portfolio collections", () => {
+  it("lists the homes in the requested order with matching local images", () => {
+    const homes = projectsForCategory("Viviendas");
+    expect(homes.map((project) => project.name)).toEqual([
+      "Lote 610",
+      "Lote 629",
+      "Lote 566",
+      "Lote 31",
+      "Lote 1191",
+      "Lote 35",
+      "Lote 558",
+      "Lote 638",
+      "Adrogué",
+      "Longchamps",
+      "José Mármol",
+      "Fachada puesta en valor",
+    ]);
+    expect(homes.every((project) => project.image.length > 0)).toBe(true);
+  });
+  it("lists the requested projects, interiors and design collection", () => {
+    expect(projectsForCategory("Proyectos").map((project) => project.name)).toEqual([
+      "Vivienda CABA",
+      "Lote 1079",
+    ]);
+    expect(projectsForCategory("Interiores").map((project) => project.name)).toEqual([
+      "Cocinas",
+      "Baños",
+    ]);
+    expect(projectsForCategory("MADesign").map((project) => project.name)).toEqual([
+      "Lámparas de diseño",
     ]);
   });
-  it("shows only preliminary designs for Anteproyectos", () => {
-    expect(filterProjects("Anteproyectos").map((p) => p.slug)).toEqual(["pabellon-natural"]);
-  });
-  it("shows only ongoing designs for En desarrollo", () => {
-    expect(filterProjects("En desarrollo").map((p) => p.slug)).toEqual(["residencia-abierta"]);
+  it("keeps a valid portfolio entry for the refacciones page", () => {
+    expect(projectsForCategory("Refacciones").map((project) => project.slug)).toEqual([
+      "refacciones-ampliaciones",
+    ]);
   });
 });
 describe("Real contact destinations", () => {

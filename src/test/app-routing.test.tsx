@@ -14,4 +14,14 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches all portfolio collection and detail routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    for (const path of ["/viviendas", "/proyectos", "/interiores", "/madesign"]) {
+      expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
+    }
+
+    expect(router.matchRoutes("/proyectos/lote-1079").at(-1)?.routeId).toBe("/proyectos/$slug");
+  });
 });

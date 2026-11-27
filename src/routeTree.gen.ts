@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as EstudioRouteImport } from './routes/estudio'
+import { Route as InterioresRouteImport } from './routes/interiores'
+import { Route as MadesignRouteImport } from './routes/madesign'
 import { Route as ProyectosRouteImport } from './routes/proyectos'
 import { Route as RefaccionesRouteImport } from './routes/refacciones'
 import { Route as ViviendasRouteImport } from './routes/viviendas'
@@ -31,6 +33,16 @@ const ContactoRoute = ContactoRouteImport.update({
 const EstudioRoute = EstudioRouteImport.update({
   id: '/estudio',
   path: '/estudio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InterioresRoute = InterioresRouteImport.update({
+  id: '/interiores',
+  path: '/interiores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MadesignRoute = MadesignRouteImport.update({
+  id: '/madesign',
+  path: '/madesign',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProyectosRoute = ProyectosRouteImport.update({
@@ -63,6 +75,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/estudio': typeof EstudioRoute
+  '/interiores': typeof InterioresRoute
+  '/madesign': typeof MadesignRoute
   '/proyectos': typeof ProyectosRouteWithChildren
   '/refacciones': typeof RefaccionesRoute
   '/viviendas': typeof ViviendasRoute
@@ -73,6 +87,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/estudio': typeof EstudioRoute
+  '/interiores': typeof InterioresRoute
+  '/madesign': typeof MadesignRoute
   '/refacciones': typeof RefaccionesRoute
   '/viviendas': typeof ViviendasRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
@@ -83,6 +99,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/estudio': typeof EstudioRoute
+  '/interiores': typeof InterioresRoute
+  '/madesign': typeof MadesignRoute
   '/proyectos': typeof ProyectosRouteWithChildren
   '/refacciones': typeof RefaccionesRoute
   '/viviendas': typeof ViviendasRoute
@@ -95,6 +113,8 @@ export interface FileRouteTypes {
     | '/'
     | '/contacto'
     | '/estudio'
+    | '/interiores'
+    | '/madesign'
     | '/proyectos'
     | '/refacciones'
     | '/viviendas'
@@ -105,6 +125,8 @@ export interface FileRouteTypes {
     | '/'
     | '/contacto'
     | '/estudio'
+    | '/interiores'
+    | '/madesign'
     | '/refacciones'
     | '/viviendas'
     | '/proyectos/$slug'
@@ -114,6 +136,8 @@ export interface FileRouteTypes {
     | '/'
     | '/contacto'
     | '/estudio'
+    | '/interiores'
+    | '/madesign'
     | '/proyectos'
     | '/refacciones'
     | '/viviendas'
@@ -125,6 +149,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactoRoute: typeof ContactoRoute
   EstudioRoute: typeof EstudioRoute
+  InterioresRoute: typeof InterioresRoute
+  MadesignRoute: typeof MadesignRoute
   ProyectosRoute: typeof ProyectosRouteWithChildren
   RefaccionesRoute: typeof RefaccionesRoute
   ViviendasRoute: typeof ViviendasRoute
@@ -151,6 +177,20 @@ declare module '@tanstack/react-router' {
       path: '/estudio'
       fullPath: '/estudio'
       preLoaderRoute: typeof EstudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interiores': {
+      id: '/interiores'
+      path: '/interiores'
+      fullPath: '/interiores'
+      preLoaderRoute: typeof InterioresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/madesign': {
+      id: '/madesign'
+      path: '/madesign'
+      fullPath: '/madesign'
+      preLoaderRoute: typeof MadesignRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proyectos': {
@@ -209,6 +249,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactoRoute: ContactoRoute,
   EstudioRoute: EstudioRoute,
+  InterioresRoute: InterioresRoute,
+  MadesignRoute: MadesignRoute,
   ProyectosRoute: ProyectosRouteWithChildren,
   RefaccionesRoute: RefaccionesRoute,
   ViviendasRoute: ViviendasRoute,

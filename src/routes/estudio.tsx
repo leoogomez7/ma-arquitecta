@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteShell, StudioSection, MethodSection, ContactSection } from "@/components/architecture";
+import { SiteShell, StudioSection, ContactSection } from "@/components/architecture";
 import { pageMeta } from "@/lib/portfolio";
 export const Route = createFileRoute("/estudio")({
   head: () =>
@@ -15,7 +15,6 @@ function StudioPage() {
       <div className="inner-page">
         <StudioSection full />
       </div>
-      <MethodSection />
       <ContactSection />
     </SiteShell>
   );
