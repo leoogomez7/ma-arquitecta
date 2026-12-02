@@ -2,7 +2,7 @@
 
 **MA Arquitecta** es una aplicación web moderna, cuidada y ágil diseñada para presentar, organizar y difundir proyectos de arquitectura, diseño de espacios, dirección de obra y servicios profesionales. El proyecto combina una estética visual limpia, sobria y profesional con una experiencia de usuario (UX) fluida, orientada a transmitir credibilidad y facilitar el contacto de clientes, estudios o interesados en obras y asesoramiento arquitectónico.
 
-🌐 **Repositorio / Proyecto:** `github.com/leoogomez7/ma-arquitecta`
+🌐 **Sitio Web:** `ma-arquitecta.vercel.app`
 
 ---
 
