@@ -1,4 +1,4 @@
-# 🏛️ MA Arquitecta
+# 🏗️ MA Arquitecta
 
 **MA Arquitecta** es una aplicación web moderna, cuidada y ágil diseñada para presentar, organizar y difundir proyectos de arquitectura, diseño de espacios, dirección de obra y servicios profesionales. El proyecto combina una estética visual limpia, sobria y profesional con una experiencia de usuario (UX) fluida, orientada a transmitir credibilidad y facilitar el contacto de clientes, estudios o interesados en obras y asesoramiento arquitectónico.
 
@@ -72,6 +72,7 @@ npm run build
 # o bien
 bun run build
 
+📁 Estructura del Proyecto
 ├── public/               # Recursos estáticos (logotipos, iconos, favicons, imágenes públicas)
 ├── src/                  # Código fuente principal de la aplicación
 │   ├── assets/           # Recursos multimedia, fotografías de obra, vectores y gráficos
