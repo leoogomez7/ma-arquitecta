@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "MA Arquitectura & Construcción" },
       {
         property: "og:description",
-        content: "Arquitectura e interiorismo. Diseñamos espacios con identidad.",
+        content: "Arquitectura & Construcción. Diseñamos espacios con identidad.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -94,7 +94,13 @@ function WhatsAppIcon() {
   );
 }
 
-export function SiteShell({ children }: { children: ReactNode }) {
+export function SiteShell({
+  children,
+  compactFooter = false,
+}: {
+  children: ReactNode;
+  compactFooter?: boolean;
+}) {
   const pathname = useLocation({ select: (l) => l.pathname });
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -166,11 +172,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                     key={n.to}
                     type="button"
                     className={`nav-trigger ${
-                      openCategory === category ||
-                      pathname === n.to ||
-                      categoryLinkIsActive(category, pathname)
-                        ? "active"
-                        : ""
+                      pathname === n.to || categoryLinkIsActive(category, pathname) ? "active" : ""
                     }`}
                     aria-expanded={openCategory === category}
                     aria-controls={`nav-panel-${category}`}
@@ -270,9 +272,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                     <>
                       <button
                         type="button"
-                        className={`mobile-nav-trigger ${
-                          openCategory === category || isActive ? "active" : ""
-                        }`}
+                        className={`mobile-nav-trigger ${isActive ? "active" : ""}`}
                         aria-expanded={openCategory === category}
                         aria-controls={`mobile-panel-${category}`}
                         onClick={() => setOpenCategory(openCategory === category ? null : category)}
@@ -369,12 +369,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </Button>
         )}
       </aside>
-      <footer className="site-footer">
+      <footer className={`site-footer${compactFooter ? " compact-footer" : ""}`}>
         <div className="page-width">
           <div className="footer-top">
             <Brand />
             <p>
-              Arquitectura e interiorismo.
+              Arquitectura & Construcción.
               <br />
               Diseñamos espacios con identidad.
             </p>
@@ -623,10 +623,10 @@ export function ProjectItem({ project, index = 0 }: { project: Project; index?: 
   );
 }
 
-export function ContactSection() {
+export function ContactSection({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState("");
   return (
-    <section className="section" id="consulta">
+    <section className={`section${compact ? " project-contact" : ""}`} id="consulta">
       <div className="page-width contact-grid">
         <Reveal>
           <div className="eyebrow">03 / CONTACTO</div>
@@ -796,8 +796,8 @@ export function ProjectDetail({ project }: { project: Project }) {
     MADesign: "/madesign",
   } satisfies Record<ProjectCategory, NavTo>;
   return (
-    <SiteShell>
-      <article className="inner-page section">
+    <SiteShell compactFooter>
+      <article className="inner-page section project-detail">
         <div className="page-width">
           <Button variant="editorial" asChild>
             <Link to={collectionRoute[project.category]}>
@@ -874,7 +874,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           )}
         </div>
       </article>
-      <ContactSection />
+      <ContactSection compact />
       <ProjectLightbox
         projectName={project.name}
         images={gallery}

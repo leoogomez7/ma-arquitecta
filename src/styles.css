@@ -663,6 +663,9 @@ h3 {
   border-top: 1px solid var(--gold-line);
   padding: 55px 0 25px;
 }
+.site-footer.compact-footer {
+  padding-top: 35px;
+}
 .footer-top {
   display: flex;
   justify-content: space-between;
@@ -762,6 +765,17 @@ h3 {
   max-width: 760px;
   margin-top: 18px;
   white-space: pre-line;
+}
+.project-detail {
+  padding-top: 115px;
+  padding-bottom: 42px;
+}
+.project-detail .page-title {
+  margin-top: 8px;
+}
+.project-contact {
+  padding-top: 45px;
+  padding-bottom: 38px;
 }
 .gallery-button {
   display: block;
@@ -1070,6 +1084,14 @@ h3 {
   }
   .inner-page {
     padding-top: 130px;
+  }
+  .project-detail {
+    padding-top: 100px;
+    padding-bottom: 35px;
+  }
+  .project-contact {
+    padding-top: 40px;
+    padding-bottom: 30px;
   }
   .inner-page .page-title {
     font-size: 52px;
