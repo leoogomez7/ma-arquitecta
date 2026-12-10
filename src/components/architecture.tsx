@@ -43,6 +43,13 @@ function categoryLinkIsActive(category: ProjectCategory, pathname: string) {
   return projectsForCategory(category).some((project) => pathname === `/proyectos/${project.slug}`);
 }
 
+function navItemIsActive(item: NavItem, pathname: string) {
+  return (
+    pathname === item.to ||
+    (item.category !== undefined && categoryLinkIsActive(item.category, pathname))
+  );
+}
+
 export function Reveal({
   children,
   className = "",
@@ -171,9 +178,7 @@ export function SiteShell({
                   <button
                     key={n.to}
                     type="button"
-                    className={`nav-trigger ${
-                      pathname === n.to || categoryLinkIsActive(category, pathname) ? "active" : ""
-                    }`}
+                    className={`nav-trigger ${navItemIsActive(n, pathname) ? "active" : ""}`}
                     aria-expanded={openCategory === category}
                     aria-controls={`nav-panel-${category}`}
                     onClick={() => setOpenCategory(openCategory === category ? null : category)}
@@ -257,9 +262,7 @@ export function SiteShell({
           >
             {nav.map((n, i) => {
               const category = n.category ?? null;
-              const isActive =
-                pathname === n.to ||
-                (category !== null && categoryLinkIsActive(category, pathname));
+              const isActive = navItemIsActive(n, pathname);
               return (
                 <motion.div
                   key={n.to}

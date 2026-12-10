@@ -210,7 +210,7 @@ h3 {
 }
 .nav-panel {
   position: absolute;
-  top: calc(100% + 15px);
+  top: 100%;
   right: 0;
   z-index: 50;
   width: min(820px, calc(100vw - 96px));
