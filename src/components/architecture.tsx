@@ -626,6 +626,35 @@ export function ProjectItem({ project, index = 0 }: { project: Project; index?: 
   );
 }
 
+export function ProjectsSection() {
+  const items = projectsForCategory("Proyectos").slice(0, 2);
+
+  return (
+    <section className="section">
+      <div className="page-width">
+        <Reveal className="section-heading">
+          <div>
+            <div className="eyebrow">02 / PROYECTOS</div>
+            <h2 className="section-title">
+              Arquitectura para <em>habitar.</em>
+            </h2>
+          </div>
+          <Button variant="editorial" asChild>
+            <Link to="/proyectos">
+              EXPLORAR PROYECTOS <ArrowUpRight />
+            </Link>
+          </Button>
+        </Reveal>
+        <div className="project-grid">
+          {items.map((project, index) => (
+            <ProjectItem key={project.slug} project={project} index={index} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function ContactSection({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState("");
   return (

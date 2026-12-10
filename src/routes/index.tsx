@@ -1,5 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteShell, Hero, StudioSection, ContactSection } from "@/components/architecture";
+import {
+  SiteShell,
+  Hero,
+  StudioSection,
+  ProjectsSection,
+  ContactSection,
+} from "@/components/architecture";
 import { pageMeta } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/")({
@@ -15,6 +21,7 @@ function Index() {
     <SiteShell>
       <Hero />
       <StudioSection />
+      <ProjectsSection />
       <ContactSection />
     </SiteShell>
   );
