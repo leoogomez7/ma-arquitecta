@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { projectsForCategory } from "@/lib/portfolio";
 import { contactConfig, createWhatsAppConsultationLink } from "@/lib/contact";
 describe("Portfolio collections", () => {
-  it("lists the homes in the requested order with matching local images", () => {
-    const homes = projectsForCategory("Viviendas");
-    expect(homes.map((project) => project.name)).toEqual([
+  it("lists all housing projects in the requested order with matching local images", () => {
+    const projects = projectsForCategory("Proyectos");
+    expect(projects.slice(0, 12).map((project) => project.name)).toEqual([
       "Lote 610",
       "Lote 629",
       "Lote 566",
@@ -18,10 +18,62 @@ describe("Portfolio collections", () => {
       "José Mármol",
       "Fachada puesta en valor",
     ]);
-    expect(homes.every((project) => project.image.length > 0)).toBe(true);
+    expect(projects.every((project) => project.image.length > 0)).toBe(true);
+  });
+  it("adds only the supplied surface, year and location data", () => {
+    const homes = projectsForCategory("Proyectos");
+    const detailsBySlug = Object.fromEntries(
+      homes.filter((project) => project.details).map((project) => [project.slug, project.details]),
+    );
+
+    expect(detailsBySlug["lote-31"]).toMatchObject({ surface: "193 m2", year: "2021" });
+    expect(detailsBySlug["lote-610"]).toMatchObject({ surface: "197 m2", year: "2022" });
+    expect(detailsBySlug["lote-1191"]).toMatchObject({ surface: "194 m2", year: "2022" });
+    expect(detailsBySlug["lote-638"]).toMatchObject({
+      location: "Pte. Perón, Guernica",
+      surface: "175 m2",
+      year: "2022",
+    });
+    expect(detailsBySlug["lote-566"]).toMatchObject({ surface: "203 m2", year: "2021" });
+    expect(detailsBySlug["lote-35"]).toMatchObject({ surface: "197 m2", year: "2021" });
+    expect(detailsBySlug["lote-558"]).toMatchObject({ surface: "170 m2", year: "2020" });
+    expect(detailsBySlug["lote-629"]).toMatchObject({ surface: "180 m2", year: "2019" });
+    expect(detailsBySlug["jose-marmol"]).toMatchObject({ surface: "70 m2", year: "2021" });
+    expect(detailsBySlug["longchamps"]).toMatchObject({ surface: "180 m2", year: "2018" });
+  });
+  it("stores supplied descriptions without inventing data for other projects", () => {
+    const projects = projectsForCategory("Proyectos");
+    const described = projects.filter((project) => project.details?.description);
+
+    expect(described.map((project) => project.slug)).toEqual([
+      "lote-610",
+      "lote-629",
+      "lote-566",
+      "lote-31",
+      "lote-1191",
+      "lote-35",
+      "lote-558",
+      "lote-638",
+      "adrogue",
+      "longchamps",
+      "jose-marmol",
+      "vivienda-caba",
+    ]);
   });
   it("lists the requested projects, interiors and design collection", () => {
     expect(projectsForCategory("Proyectos").map((project) => project.name)).toEqual([
+      "Lote 610",
+      "Lote 629",
+      "Lote 566",
+      "Lote 31",
+      "Lote 1191",
+      "Lote 35",
+      "Lote 558",
+      "Lote 638",
+      "Adrogué",
+      "Longchamps",
+      "José Mármol",
+      "Fachada puesta en valor",
       "Vivienda CABA",
       "Lote 1079",
     ]);
@@ -31,11 +83,6 @@ describe("Portfolio collections", () => {
     ]);
     expect(projectsForCategory("MADesign").map((project) => project.name)).toEqual([
       "Lámparas de diseño",
-    ]);
-  });
-  it("keeps a valid portfolio entry for the refacciones page", () => {
-    expect(projectsForCategory("Refacciones").map((project) => project.slug)).toEqual([
-      "refacciones-ampliaciones",
     ]);
   });
 });
@@ -50,7 +97,11 @@ describe("Real contact destinations", () => {
     });
 
     expect(link).toContain("https://wa.me/5491136390201?text=");
-    const message = decodeURIComponent(link!.split("?text=")[1]);
+    const queryIndex = link?.indexOf("?text=");
+    if (!link || queryIndex === undefined || queryIndex < 0) {
+      throw new Error("El enlace de WhatsApp no contiene el parámetro text.");
+    }
+    const message = decodeURIComponent(link.slice(queryIndex + "?text=".length));
     expect(message).toContain("Nombre y apellido: Ana Pérez");
     expect(message).toContain("Email: ana@example.com");
     expect(message).toContain("Tipo de proyecto: Vivienda nueva");

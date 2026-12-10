@@ -1,6 +1,6 @@
-# 🏗️ MA Arquitecta
+# 🏗️ MA Arquitectura & Construcción
 
-**MA Arquitecta** es una aplicación web moderna, cuidada y ágil diseñada para presentar, organizar y difundir proyectos de arquitectura, diseño de espacios, dirección de obra y servicios profesionales. El proyecto combina una estética visual limpia, sobria y profesional con una experiencia de usuario (UX) fluida, orientada a transmitir credibilidad y facilitar el contacto de clientes, estudios o interesados en obras y asesoramiento arquitectónico.
+**MA Arquitectura & Construcción** es una aplicación web moderna, cuidada y ágil diseñada para presentar, organizar y difundir proyectos de arquitectura, diseño de espacios, dirección de obra y servicios profesionales. El proyecto combina una estética visual limpia, sobria y profesional con una experiencia de usuario (UX) fluida, orientada a transmitir credibilidad y facilitar el contacto de clientes, estudios o interesados en obras y asesoramiento arquitectónico.
 
 🌐 **Sitio Web:** `ma-arquitecta.vercel.app`
 
@@ -17,7 +17,7 @@ Si no tienes experiencia en tecnología o desarrollo web, aquí te explicamos f�
 
 ---
 
-## 🚀 ¿Qué es MA Arquitecta?
+## 🚀 ¿Qué es MA Arquitectura & Construcción?
 
 Esta plataforma funciona como carta de presentación digital y vitrina de proyectos para el ámbito arquitectónico. Está pensada para destacar la identidad visual del estudio y ofrecer un recorrido claro mediante las siguientes características:
 
@@ -34,15 +34,18 @@ Esta plataforma funciona como carta de presentación digital y vitrina de proyec
 El proyecto está desarrollado con un enfoque modular, limpio y mantenible, priorizando el rendimiento y una buena experiencia de uso tanto en desarrollo como en producción.
 
 ### Frontend & UI
+
 * **Tecnologías Web Modernas:** Estructura modular orientada a un renderizado rápido y componentes reutilizables.
 * **Diseño Adaptativo:** Estilos flexibles y limpios para mantener proporciones y legibilidad en celulares, tablets y escritorios.
 * **Lógica de Cliente:** Interacción ágil en el navegador para navegación, vistas y formularios o acciones de contacto.
 
 ### Calidad de Código & Estándares
+
 * **Clean Code:** Código organizado y modular, fácil de ampliar cuando se sumen nuevos proyectos, secciones o mejoras visuales.
 * **Compatibilidad Multi-Navegador:** Comportamiento consistente en los navegadores más habituales (Chrome, Safari, Firefox, Edge).
 
 ### Despliegue & Entorno Web
+
 * **Despliegue Web Moderno:** Preparado para publicarse en plataformas de alojamiento web rápidas y continuas con tiempos de carga reducidos.
 
 ---
@@ -56,23 +59,31 @@ Clonar el repositorio:
 ```bash
 git clone [https://github.com/leoogomez7/ma-arquitecta.git](https://github.com/leoogomez7/ma-arquitecta.git)
 cd ma-arquitecta
+```
 
 Instalar dependencias:
+```bash
 npm install
 # o bien
 bun install
+```
 
 Ejecutar el servidor local de desarrollo:
+```bash
 npm run dev
 # o bien
 bun run dev
+```
 
 Compilar para producción:
+```bash
 npm run build
 # o bien
 bun run build
+```
 
 📁 Estructura del Proyecto
+```
 ├── public/               # Recursos estáticos (logotipos, iconos, favicons, imágenes públicas)
 ├── src/                  # Código fuente principal de la aplicación
 │   ├── assets/           # Recursos multimedia, fotografías de obra, vectores y gráficos
@@ -81,3 +92,4 @@ bun run build
 ├── .gitignore            # Archivos ignorados por el control de versiones
 ├── package.json          # Dependencias y scripts de configuración del proyecto
 └── README.md             # Documentación oficial del repositorio
+```

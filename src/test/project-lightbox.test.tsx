@@ -7,7 +7,7 @@ import type { Project } from "@/lib/portfolio";
 const project: Project = {
   slug: "lote-638",
   name: "Lote 638",
-  category: "Viviendas",
+  category: "Proyectos",
   image: "/lote-638.jpg",
   gallery: ["/lote-638-interior.jpg"],
 };

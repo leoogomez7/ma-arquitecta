@@ -4,7 +4,7 @@ import { PortfolioCategoryPage } from "@/components/architecture";
 import { pageMeta } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/interiores")({
-  head: () => pageMeta("Interiores", "Cocinas y baños del portfolio de MA Arquitecta."),
+  head: () => pageMeta("Interiores", "Cocinas y baños del portfolio de MA Arquitectura & Construcción."),
   component: InteriorsPage,
 });
 

@@ -21,30 +21,19 @@ import logo from "@/assets/LOGO 2025.jpg";
 import {
   projectsForCategory,
   heroImage,
-  renovationImage,
   studioImage,
   type Project,
   type ProjectCategory,
 } from "@/lib/portfolio";
 import { contactConfig, createWhatsAppConsultationLink } from "@/lib/contact";
 
-type NavTo =
-  | "/"
-  | "/estudio"
-  | "/viviendas"
-  | "/proyectos"
-  | "/refacciones"
-  | "/interiores"
-  | "/madesign"
-  | "/contacto";
+type NavTo = "/" | "/estudio" | "/proyectos" | "/interiores" | "/madesign" | "/contacto";
 type NavItem = { label: string; to: NavTo; category?: ProjectCategory };
 
 const nav: NavItem[] = [
   { label: "INICIO", to: "/" },
   { label: "ESTUDIO", to: "/estudio" },
-  { label: "VIVIENDAS", to: "/viviendas", category: "Viviendas" },
   { label: "PROYECTOS", to: "/proyectos", category: "Proyectos" },
-  { label: "REFACCIONES", to: "/refacciones" },
   { label: "INTERIORES", to: "/interiores", category: "Interiores" },
   { label: "MADesign", to: "/madesign", category: "MADesign" },
   { label: "CONTACTO", to: "/contacto" },
@@ -79,10 +68,10 @@ export function Reveal({
 
 function Brand() {
   return (
-    <Link to="/" className="brand" aria-label="MA Arquitecta — Inicio">
+    <Link to="/" className="brand" aria-label="MA Arquitectura & Construcción — Inicio">
       <img src={logo} alt="Logo MA Arquitectura & Construcción" width={68} height={68} />
       <span className="brand-name">
-        MA Arquitecta<span className="brand-sub">Arquitectura & interiorismo</span>
+        MA<span className="brand-sub">Arquitectura & Construcción</span>
       </span>
     </Link>
   );
@@ -169,22 +158,30 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="page-width header-inner">
           <Brand />
           <nav ref={navRef} className="desktop-nav" aria-label="Navegación principal">
-            {nav.map((n) =>
-              n.category ? (
-                <button
-                  key={n.to}
-                  type="button"
-                  className={`nav-trigger ${
-                    pathname === n.to || categoryLinkIsActive(n.category, pathname) ? "active" : ""
-                  }`}
-                  aria-expanded={openCategory === n.category}
-                  aria-controls={`nav-panel-${n.category}`}
-                  onClick={() => setOpenCategory(openCategory === n.category ? null : n.category)}
-                >
-                  {n.label}
-                  <ChevronDown size={12} aria-hidden="true" />
-                </button>
-              ) : (
+            {nav.map((n) => {
+              if (n.category) {
+                const category = n.category;
+                return (
+                  <button
+                    key={n.to}
+                    type="button"
+                    className={`nav-trigger ${
+                      openCategory === category ||
+                      pathname === n.to ||
+                      categoryLinkIsActive(category, pathname)
+                        ? "active"
+                        : ""
+                    }`}
+                    aria-expanded={openCategory === category}
+                    aria-controls={`nav-panel-${category}`}
+                    onClick={() => setOpenCategory(openCategory === category ? null : category)}
+                  >
+                    {n.label}
+                    <ChevronDown size={12} aria-hidden="true" />
+                  </button>
+                );
+              }
+              return (
                 <Link
                   key={n.to}
                   to={n.to}
@@ -192,8 +189,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 >
                   {n.label}
                 </Link>
-              ),
-            )}
+              );
+            })}
             <AnimatePresence>
               {activeCategory?.category && (
                 <motion.div
@@ -257,9 +254,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
             exit={{ opacity: 0, y: -15 }}
           >
             {nav.map((n, i) => {
+              const category = n.category ?? null;
               const isActive =
                 pathname === n.to ||
-                (n.category !== undefined && categoryLinkIsActive(n.category, pathname));
+                (category !== null && categoryLinkIsActive(category, pathname));
               return (
                 <motion.div
                   key={n.to}
@@ -268,24 +266,24 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  {n.category ? (
+                  {category ? (
                     <>
                       <button
                         type="button"
-                        className={`mobile-nav-trigger ${isActive ? "active" : ""}`}
-                        aria-expanded={openCategory === n.category}
-                        aria-controls={`mobile-panel-${n.category}`}
-                        onClick={() =>
-                          setOpenCategory(openCategory === n.category ? null : n.category)
-                        }
+                        className={`mobile-nav-trigger ${
+                          openCategory === category || isActive ? "active" : ""
+                        }`}
+                        aria-expanded={openCategory === category}
+                        aria-controls={`mobile-panel-${category}`}
+                        onClick={() => setOpenCategory(openCategory === category ? null : category)}
                       >
                         {n.label}
                         <ChevronDown size={22} aria-hidden="true" />
                       </button>
                       <AnimatePresence initial={false}>
-                        {openCategory === n.category && (
+                        {openCategory === category && (
                           <motion.div
-                            id={`mobile-panel-${n.category}`}
+                            id={`mobile-panel-${category}`}
                             className="mobile-submenu"
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
@@ -301,7 +299,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                             >
                               Ver colección
                             </Link>
-                            {projectsForCategory(n.category).map((project) => (
+                            {projectsForCategory(category).map((project) => (
                               <Link
                                 key={project.slug}
                                 to="/proyectos/$slug"
@@ -387,7 +385,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </div>
           </div>
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} MA Arquitecta. Todos los derechos reservados.</span>
+            <span>
+              © {new Date().getFullYear()} MA Arquitectura & Construcción. Todos los derechos
+              reservados.
+            </span>
             <div className="flex gap-4">
               <Button
                 variant="editorial"
@@ -439,7 +440,7 @@ export function Hero() {
   const reduced = useReducedMotion();
   return (
     <>
-      <section className="hero" aria-label="MA Arquitecta — Arquitectura e interiorismo">
+      <section className="hero" aria-label="MA Arquitectura & Construcción">
         <img
           className="hero-image"
           src={heroImage}
@@ -555,7 +556,7 @@ export function StudioSection({ full = false }: { full?: boolean }) {
           {full ? (
             <>
               <div className="mt-8 border-t border-primary pt-6">
-                <h3 className="text-3xl">MA Arquitecta</h3>
+                <h3 className="text-3xl">MA Arquitectura & Construcción</h3>
                 <p className="section-copy mt-3">
                   La presentación personal, formación y trayectoria del estudio se incorporarán con
                   la información proporcionada por su titular.
@@ -607,7 +608,7 @@ export function ProjectItem({ project, index = 0 }: { project: Project; index?: 
           <p>{project.category.toUpperCase()}</p>
         </div>
         <div className="project-meta">
-          MA ARQUITECTA
+          MA ARQUITECTURA & CONSTRUCCIÓN
           <br />
           <span className="inline-block mt-2">DISEÑO & ESPACIO</span>
         </div>
@@ -622,90 +623,13 @@ export function ProjectItem({ project, index = 0 }: { project: Project; index?: 
   );
 }
 
-export function HomesSection({ full = false }: { full?: boolean }) {
-  const homes = projectsForCategory("Viviendas");
-  return (
-    <section className="section">
-      <div className="page-width">
-        <Reveal className="section-heading">
-          <div>
-            <div className="eyebrow">02 / VIVIENDAS</div>
-            <h2 className="section-title">
-              Arquitectura para <em>habitar.</em>
-            </h2>
-          </div>
-          {full ? (
-            <p className="section-copy">
-              Cada vivienda es una respuesta única a las necesidades de quienes la habitan.
-            </p>
-          ) : (
-            <Button variant="editorial" asChild>
-              <Link to="/viviendas">
-                EXPLORAR VIVIENDAS <ArrowUpRight />
-              </Link>
-            </Button>
-          )}
-        </Reveal>
-        <div className={full ? "project-grid collection-grid" : "project-grid"}>
-          {homes.slice(0, full ? homes.length : 2).map((p, i) => (
-            <ProjectItem key={p.slug} project={p} index={i} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function RenovationSection({ full = false }: { full?: boolean }) {
-  return (
-    <section className="section paper-section">
-      <div className="page-width renovation-grid">
-        <Reveal>
-          <Link to="/proyectos/$slug" params={{ slug: "refacciones-ampliaciones" }}>
-            <img
-              src={renovationImage}
-              alt="Fachada de vivienda puesta en valor"
-              loading="lazy"
-              width={1440}
-              height={1088}
-            />
-          </Link>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <div className="eyebrow">03 / REFACCIONES & AMPLIACIONES</div>
-          <h2 className="section-title">
-            Nuevas formas.
-            <br />
-            <em>La misma esencia.</em>
-          </h2>
-          <p className="section-copy">
-            Transformamos espacios existentes en nuevas oportunidades para habitar.
-          </p>
-          <p className="section-copy">
-            Reformas integrales, ampliaciones e intervenciones interiores. Una mirada atenta a lo
-            que existe y a todo lo que puede llegar a ser.
-          </p>
-          <Button variant="editorial" asChild>
-            <Link
-              to={full ? "/proyectos/$slug" : "/refacciones"}
-              params={full ? { slug: "refacciones-ampliaciones" } : {}}
-            >
-              EXPLORAR {full ? "LA PROPUESTA" : "REFACCIONES"} <ArrowUpRight />
-            </Link>
-          </Button>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 export function ContactSection() {
   const [status, setStatus] = useState("");
   return (
     <section className="section" id="consulta">
       <div className="page-width contact-grid">
         <Reveal>
-          <div className="eyebrow">04 / CONTACTO</div>
+          <div className="eyebrow">03 / CONTACTO</div>
           <h2 className="section-title">
             Tu próximo proyecto
             <br />
@@ -865,11 +789,9 @@ export function PortfolioCategoryPage({
 export function ProjectDetail({ project }: { project: Project }) {
   const [slide, setSlide] = useState<number | null>(null);
   const gallery = [project.image, ...project.gallery];
-  const hasPropertyDetails = project.category === "Viviendas" || project.category === "Proyectos";
+  const hasPropertyDetails = project.category === "Proyectos";
   const collectionRoute = {
-    Viviendas: "/viviendas",
     Proyectos: "/proyectos",
-    Refacciones: "/refacciones",
     Interiores: "/interiores",
     MADesign: "/madesign",
   } satisfies Record<ProjectCategory, NavTo>;

@@ -11,7 +11,7 @@ export function createWhatsAppConsultationLink(whatsapp: string, entries: Record
     .filter(([, value]) => value.trim())
     .map(([key, value]) => `${key}: ${value.trim()}`);
   const message = [
-    "Hola, quiero realizar una consulta sobre un proyecto con MA Arquitecta.",
+    "Hola, quiero realizar una consulta sobre un proyecto con MA Arquitectura & Construcción.",
     "",
     ...details,
   ].join("\n");

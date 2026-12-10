@@ -15,8 +15,6 @@ import { Route as EstudioRouteImport } from './routes/estudio'
 import { Route as InterioresRouteImport } from './routes/interiores'
 import { Route as MadesignRouteImport } from './routes/madesign'
 import { Route as ProyectosRouteImport } from './routes/proyectos'
-import { Route as RefaccionesRouteImport } from './routes/refacciones'
-import { Route as ViviendasRouteImport } from './routes/viviendas'
 import { Route as ProyectosIndexRouteImport } from './routes/proyectos.index'
 import { Route as ProyectosSlugRouteImport } from './routes/proyectos.$slug'
 
@@ -50,16 +48,6 @@ const ProyectosRoute = ProyectosRouteImport.update({
   path: '/proyectos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RefaccionesRoute = RefaccionesRouteImport.update({
-  id: '/refacciones',
-  path: '/refacciones',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ViviendasRoute = ViviendasRouteImport.update({
-  id: '/viviendas',
-  path: '/viviendas',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProyectosIndexRoute = ProyectosIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -78,8 +66,6 @@ export interface FileRoutesByFullPath {
   '/interiores': typeof InterioresRoute
   '/madesign': typeof MadesignRoute
   '/proyectos': typeof ProyectosRouteWithChildren
-  '/refacciones': typeof RefaccionesRoute
-  '/viviendas': typeof ViviendasRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
   '/proyectos/': typeof ProyectosIndexRoute
 }
@@ -89,8 +75,6 @@ export interface FileRoutesByTo {
   '/estudio': typeof EstudioRoute
   '/interiores': typeof InterioresRoute
   '/madesign': typeof MadesignRoute
-  '/refacciones': typeof RefaccionesRoute
-  '/viviendas': typeof ViviendasRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
   '/proyectos': typeof ProyectosIndexRoute
 }
@@ -102,8 +86,6 @@ export interface FileRoutesById {
   '/interiores': typeof InterioresRoute
   '/madesign': typeof MadesignRoute
   '/proyectos': typeof ProyectosRouteWithChildren
-  '/refacciones': typeof RefaccionesRoute
-  '/viviendas': typeof ViviendasRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
   '/proyectos/': typeof ProyectosIndexRoute
 }
@@ -116,8 +98,6 @@ export interface FileRouteTypes {
     | '/interiores'
     | '/madesign'
     | '/proyectos'
-    | '/refacciones'
-    | '/viviendas'
     | '/proyectos/$slug'
     | '/proyectos/'
   fileRoutesByTo: FileRoutesByTo
@@ -127,8 +107,6 @@ export interface FileRouteTypes {
     | '/estudio'
     | '/interiores'
     | '/madesign'
-    | '/refacciones'
-    | '/viviendas'
     | '/proyectos/$slug'
     | '/proyectos'
   id:
@@ -139,8 +117,6 @@ export interface FileRouteTypes {
     | '/interiores'
     | '/madesign'
     | '/proyectos'
-    | '/refacciones'
-    | '/viviendas'
     | '/proyectos/$slug'
     | '/proyectos/'
   fileRoutesById: FileRoutesById
@@ -152,8 +128,6 @@ export interface RootRouteChildren {
   InterioresRoute: typeof InterioresRoute
   MadesignRoute: typeof MadesignRoute
   ProyectosRoute: typeof ProyectosRouteWithChildren
-  RefaccionesRoute: typeof RefaccionesRoute
-  ViviendasRoute: typeof ViviendasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -200,20 +174,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProyectosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/refacciones': {
-      id: '/refacciones'
-      path: '/refacciones'
-      fullPath: '/refacciones'
-      preLoaderRoute: typeof RefaccionesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/viviendas': {
-      id: '/viviendas'
-      path: '/viviendas'
-      fullPath: '/viviendas'
-      preLoaderRoute: typeof ViviendasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/proyectos/': {
       id: '/proyectos/'
       path: '/'
@@ -252,8 +212,6 @@ const rootRouteChildren: RootRouteChildren = {
   InterioresRoute: InterioresRoute,
   MadesignRoute: MadesignRoute,
   ProyectosRoute: ProyectosRouteWithChildren,
-  RefaccionesRoute: RefaccionesRoute,
-  ViviendasRoute: ViviendasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

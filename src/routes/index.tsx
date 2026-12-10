@@ -1,19 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  SiteShell,
-  Hero,
-  StudioSection,
-  HomesSection,
-  RenovationSection,
-  ContactSection,
-} from "@/components/architecture";
+import { SiteShell, Hero, StudioSection, ContactSection } from "@/components/architecture";
 import { pageMeta } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageMeta(
-      "Arquitectura e interiorismo",
-      "MA Arquitecta. Espacios que inspiran. Arquitectura que trasciende. Viviendas, refacciones e interiorismo con identidad.",
+      "Arquitectura & Construcción",
+      "MA Arquitectura & Construcción. Espacios que inspiran. Arquitectura que trasciende. Proyectos e interiorismo con identidad.",
     ),
   component: Index,
 });
@@ -22,8 +15,6 @@ function Index() {
     <SiteShell>
       <Hero />
       <StudioSection />
-      <HomesSection />
-      <RenovationSection />
       <ContactSection />
     </SiteShell>
   );

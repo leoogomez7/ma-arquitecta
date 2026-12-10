@@ -77,13 +77,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MA Arquitecta | Arquitectura e interiorismo" },
+      { title: "MA Arquitectura & Construcción" },
       {
         name: "description",
         content: "Arquitectura contemporánea e interiorismo. Espacios con identidad.",
       },
-      { name: "author", content: "MA Arquitecta" },
-      { property: "og:title", content: "MA Arquitecta" },
+      { name: "author", content: "MA Arquitectura & Construcción" },
+      { property: "og:title", content: "MA Arquitectura & Construcción" },
       {
         property: "og:description",
         content: "Arquitectura e interiorismo. Diseñamos espacios con identidad.",
