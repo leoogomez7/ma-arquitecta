@@ -382,8 +382,11 @@ export function SiteShell({
               Diseñamos espacios con identidad.
             </p>
             <div className="footer-links">
+              <Link to="/">Inicio</Link>
               <Link to="/estudio">Estudio</Link>
               <Link to="/proyectos">Proyectos</Link>
+              <Link to="/interiores">Interiores</Link>
+              <Link to="/madesign">MADesign</Link>
               <Link to="/contacto">Contacto</Link>
             </div>
           </div>
@@ -459,7 +462,7 @@ export function Hero() {
             transition={{ duration: 0.8 }}
             className="eyebrow"
           >
-            ARQUITECTURA · INTERIORISMO
+            ARQUITECTURA · CONSTRUCCIÓN
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: reduced ? 0 : 22 }}

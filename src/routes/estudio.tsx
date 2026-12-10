@@ -12,7 +12,7 @@ export const Route = createFileRoute("/estudio")({
 function StudioPage() {
   return (
     <SiteShell>
-      <div className="inner-page">
+      <div className="studio-page">
         <StudioSection full />
       </div>
       <ContactSection />
