@@ -785,7 +785,7 @@ export function ProjectsPage() {
     <PortfolioCategoryPage
       category="Proyectos"
       title="Proyectos."
-      description="Vivienda CABA y Lote 1079."
+      description="Explorá nuestra colección de proyectos de arquitectura, donde cada diseño refleja nuestra pasión por crear espacios funcionales y estéticamente atractivos."
     />
   );
 }
