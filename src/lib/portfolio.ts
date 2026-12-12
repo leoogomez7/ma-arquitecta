@@ -2,6 +2,7 @@ import fachadaPuestaEnValor from "@/assets/FACHADA PUESTA EN VALOR/Vivienda Azop
 import fachadaPuestaEnValorInterior from "@/assets/FACHADA PUESTA EN VALOR/IMG-20240503-WA0015.jpg";
 import fachadaPuestaEnValorExterior from "@/assets/FACHADA PUESTA EN VALOR/IMG_20240628_180121_273.jpg";
 import banoLucarna from "@/assets/INTERIORES/Baño lucarna.jpg";
+import banoMueble from "@/assets/INTERIORES/20230731_122131.jpg";
 import cocinaIsla from "@/assets/INTERIORES/Cocina + isla.jpg";
 import cocinaIslaDetalle from "@/assets/INTERIORES/Cocina + Isla(1).jpg";
 import cocinaFincas from "@/assets/INTERIORES/Cocina vivienda Fincas.jpg";
@@ -13,6 +14,7 @@ import joseMarmolLateral from "@/assets/JOSE MARMOL/vista lateral izquierda Jose
 import longchampsEstructura from "@/assets/LONGCHAMPS/estructura.jpg";
 import longchampsFachada from "@/assets/LONGCHAMPS/Longchamps.jpg";
 import lote1191 from "@/assets/LOTE 1191 SC/fachada 1191.jpeg";
+import lote1191Video from "@/assets/LOTE 1191 SC/20230809_125317.mp4";
 import lote31PlantaAlta from "@/assets/LOTE 31 SC/Lote 31 PA web.jpg";
 import lote31PlantaBaja from "@/assets/LOTE 31 SC/Lote 31 PB web.jpg";
 import lote35Implantacion from "@/assets/LOTE 35 SC/Implantacion.png";
@@ -27,6 +29,7 @@ import lote566Construccion from "@/assets/LOTE 566 SC/20210623_163125.jpg";
 import lote610 from "@/assets/LOTE 610 SC/fachada 610.jpg";
 import lote610Interior from "@/assets/LOTE 610 SC/WhatsApp Image 2023-04-25 at 10.48.35.jpeg";
 import lote610Construccion from "@/assets/LOTE 610 SC/IMG_20240103_113309.jpg";
+import lote610Video from "@/assets/LOTE 610 SC/20230816_122935.mp4";
 import lote629 from "@/assets/LOTE 629 SC/fachada 629.jpeg";
 import lote629Perspectiva from "@/assets/LOTE 629 SC/Lote  629 SCL 2.jpg";
 import lote629Plano from "@/assets/LOTE 629 SC/Plano arquitectónico con césped y laguna suaves.png";
@@ -34,6 +37,7 @@ import lote638 from "@/assets/LOTE 638 HS/638.jpeg";
 import lote638Exterior from "@/assets/LOTE 638 HS/20231109_153754.jpg";
 import lote638Interior from "@/assets/LOTE 638 HS/20231109_154005.jpg";
 import lote638Perspectiva from "@/assets/LOTE 638 HS/Araujo_o.jpg";
+import lote638Video from "@/assets/LOTE 638 HS/20230928_134747.mp4";
 import lamparaCristal from "@/assets/Madesign/Lampara cristal.jpg";
 import lamparaOjal from "@/assets/Madesign/Lampara ojal.jpg";
 import lamparasJapandi from "@/assets/Madesign/Lamparas Japandi.jpg";
@@ -41,6 +45,10 @@ import adrogueBarra from "@/assets/OBRA ADROGUE/Barra de Hierro - Adrogue.jpg";
 import adrogueObra from "@/assets/OBRA ADROGUE/WhatsApp Image 2025-11-20 at 14.06.29.jpeg";
 import viviendaCaba from "@/assets/PROYECTO CABA/11-11.png";
 import lote1079 from "@/assets/PROYECTO SL/lote 379 vista lateral izquierda.jpg";
+
+const lote1191OtraVista = "/portfolio/LOTE 1191 SC/Copia de IMG_5887.HEIC";
+const lote1191ContraFachada = "/portfolio/LOTE 1191 SC/IMG_5918.HEIC";
+const lote31Fachada = "/portfolio/LOTE 31 SC/IMG_5868.HEIC";
 
 export { lote610 as heroImage, cocinaIsla as studioImage };
 
@@ -61,13 +69,13 @@ export type Project = {
   };
 };
 
-export const projects: Project[] = [
+const projectEntries: Project[] = [
   {
     slug: "lote-610",
     name: "Lote 610",
     category: "Proyectos",
     image: lote610,
-    gallery: [lote610Interior, lote610Construccion],
+    gallery: [lote610Interior, lote610Construccion, lote610Video],
     details: {
       surface: "197 m2",
       year: "2022",
@@ -105,8 +113,8 @@ export const projects: Project[] = [
     slug: "lote-31",
     name: "Lote 31",
     category: "Proyectos",
-    image: lote31PlantaBaja,
-    gallery: [lote31PlantaAlta],
+    image: lote31Fachada,
+    gallery: [lote31PlantaBaja, lote31PlantaAlta],
     details: {
       surface: "193 m2",
       year: "2021",
@@ -118,8 +126,8 @@ export const projects: Project[] = [
     slug: "lote-1191",
     name: "Lote 1191",
     category: "Proyectos",
-    image: lote1191,
-    gallery: [],
+    image: lote1191ContraFachada,
+    gallery: [lote1191, lote1191OtraVista, lote1191Video],
     details: {
       surface: "194 m2",
       year: "2022",
@@ -158,7 +166,7 @@ export const projects: Project[] = [
     name: "Lote 638",
     category: "Proyectos",
     image: lote638,
-    gallery: [lote638Exterior, lote638Interior, lote638Perspectiva],
+    gallery: [lote638Exterior, lote638Interior, lote638Perspectiva, lote638Video],
     details: {
       location: "Pte. Perón, Guernica",
       surface: "175 m2",
@@ -234,14 +242,14 @@ export const projects: Project[] = [
     name: "Cocinas",
     category: "Interiores",
     image: cocinaIsla,
-    gallery: [cocinaIslaDetalle, cocinaFincas, cocinaSolano, organizadorInterior],
+    gallery: [cocinaFincas, cocinaIslaDetalle, cocinaSolano, organizadorInterior],
   },
   {
     slug: "banos",
     name: "Baños",
     category: "Interiores",
     image: banoLucarna,
-    gallery: [],
+    gallery: [banoMueble],
   },
   {
     slug: "lamparas-de-diseno",
@@ -251,6 +259,26 @@ export const projects: Project[] = [
     gallery: [lamparaCristal, lamparaOjal],
   },
 ];
+
+const projectLocationOverrides: Record<string, string> = {
+  longchamps: "Longchamps",
+  "jose-marmol": "José Mármol",
+  "vivienda-caba": "CABA",
+};
+
+export const projects = projectEntries.map((project) => {
+  if (project.category !== "Proyectos") return project;
+
+  return {
+    ...project,
+    details: {
+      ...project.details,
+      location:
+        project.details?.location ?? projectLocationOverrides[project.slug] ?? "San Vicente",
+      typology: "Vivienda unifamiliar",
+    },
+  };
+});
 
 export const projectsForCategory = (category: ProjectCategory) =>
   projects.filter((project) => project.category === category);

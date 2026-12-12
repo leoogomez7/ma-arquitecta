@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ImgHTMLAttributes,
+  type ReactEventHandler,
+  type ReactNode,
+} from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -41,6 +48,57 @@ const nav: NavItem[] = [
 
 function categoryLinkIsActive(category: ProjectCategory, pathname: string) {
   return projectsForCategory(category).some((project) => pathname === `/proyectos/${project.slug}`);
+}
+
+function isVideoMedia(media: string) {
+  return /\.(mp4|webm|mov)(?:$|[?#])/i.test(media);
+}
+
+function isHeicMedia(media: string) {
+  return /\.heic(?:$|[?#])/i.test(media);
+}
+
+function PortfolioImage({ src, alt, ...props }: ImgHTMLAttributes<HTMLImageElement>) {
+  const [convertedSrc, setConvertedSrc] = useState<string | null>(null);
+  const [conversionFailed, setConversionFailed] = useState(false);
+
+  useEffect(
+    () => () => {
+      if (convertedSrc) URL.revokeObjectURL(convertedSrc);
+    },
+    [convertedSrc],
+  );
+
+  const handleError: ReactEventHandler<HTMLImageElement> = async (event) => {
+    props.onError?.(event);
+    if (!src || !isHeicMedia(src) || convertedSrc || conversionFailed) return;
+
+    try {
+      const response = await fetch(src);
+      if (!response.ok) throw new Error(`No se pudo leer la imagen HEIC: ${response.status}`);
+      const { default: heic2any } = await import("heic2any");
+      const converted = await heic2any({
+        blob: await response.blob(),
+        toType: "image/jpeg",
+        quality: 0.9,
+      });
+      const jpeg = Array.isArray(converted) ? converted[0] : converted;
+      if (!jpeg) throw new Error("La conversión HEIC no generó una imagen.");
+      setConvertedSrc(URL.createObjectURL(jpeg));
+    } catch (error) {
+      console.error("No se pudo convertir una imagen HEIC del portfolio.", error);
+      setConversionFailed(true);
+    }
+  };
+
+  return (
+    <img
+      {...props}
+      src={convertedSrc ?? src}
+      alt={conversionFailed ? `${alt ?? ""} (no disponible)` : alt}
+      onError={handleError}
+    />
+  );
 }
 
 function navItemIsActive(item: NavItem, pathname: string) {
@@ -599,11 +657,38 @@ export function ProjectItem({ project, index = 0 }: { project: Project; index?: 
         aria-label={`Ampliar imágenes de ${project.name}`}
         onClick={() => setSlide(0)}
       >
-        <img src={project.image} alt={project.name} width={1440} height={1088} loading="lazy" />
+        <PortfolioImage
+          src={project.image}
+          alt={project.name}
+          width={1440}
+          height={1088}
+          loading="lazy"
+        />
         <span className="image-arrow">
           <ZoomIn size={20} />
         </span>
       </button>
+      {project.category === "MADesign" && (
+        <div className="project-extra-gallery">
+          {project.gallery.map((image, imageIndex) => (
+            <button
+              key={image}
+              type="button"
+              className="gallery-button"
+              aria-label={`Ampliar imagen ${imageIndex + 2} de ${gallery.length} de ${project.name}`}
+              onClick={() => setSlide(imageIndex + 1)}
+            >
+              <PortfolioImage
+                src={image}
+                alt={`${project.name}, vista ${imageIndex + 2}`}
+                width={720}
+                height={544}
+                loading="lazy"
+              />
+            </button>
+          ))}
+        </div>
+      )}
       <div className="project-info">
         <div>
           <h3>
@@ -621,7 +706,7 @@ export function ProjectItem({ project, index = 0 }: { project: Project; index?: 
       </div>
       <ProjectLightbox
         projectName={project.name}
-        images={gallery}
+        media={gallery}
         index={slide}
         onIndexChange={setSlide}
       />
@@ -848,7 +933,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           aria-label={`Ampliar imagen principal de ${project.name}`}
           onClick={() => setSlide(0)}
         >
-          <img
+          <PortfolioImage
             className="detail-cover"
             src={project.image}
             alt={project.name}
@@ -879,23 +964,35 @@ export function ProjectDetail({ project }: { project: Project }) {
           )}
           {project.gallery.length > 0 && (
             <div className="detail-gallery">
-              {project.gallery.map((image, i) => (
-                <Button
-                  key={image}
-                  variant="editorial"
-                  className="gallery-button"
-                  aria-label={`Ampliar imagen ${i + 2} de ${gallery.length}`}
-                  onClick={() => setSlide(i + 1)}
-                >
-                  <img
-                    src={image}
-                    alt={`${project.name}, vista ${i + 2}`}
-                    width={1440}
-                    height={1088}
-                    loading="lazy"
+              {project.gallery.map((media, i) =>
+                isVideoMedia(media) ? (
+                  <video
+                    key={media}
+                    className="gallery-video"
+                    src={media}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${project.name}, video ${i + 2}`}
                   />
-                </Button>
-              ))}
+                ) : (
+                  <Button
+                    key={media}
+                    variant="editorial"
+                    className="gallery-button"
+                    aria-label={`Ampliar imagen ${i + 2} de ${gallery.length}`}
+                    onClick={() => setSlide(i + 1)}
+                  >
+                    <PortfolioImage
+                      src={media}
+                      alt={`${project.name}, vista ${i + 2}`}
+                      width={1440}
+                      height={1088}
+                      loading="lazy"
+                    />
+                  </Button>
+                ),
+              )}
             </div>
           )}
           {hasPropertyDetails && (
@@ -912,7 +1009,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       <ContactSection compact />
       <ProjectLightbox
         projectName={project.name}
-        images={gallery}
+        media={gallery}
         index={slide}
         onIndexChange={setSlide}
       />
@@ -922,23 +1019,25 @@ export function ProjectDetail({ project }: { project: Project }) {
 
 function ProjectLightbox({
   projectName,
-  images,
+  media,
   index,
   onIndexChange,
 }: {
   projectName: string;
-  images: string[];
+  media: string[];
   index: number | null;
   onIndexChange: (index: number | null) => void;
 }) {
+  const activeMedia = index === null ? undefined : media[index];
+
   useEffect(() => {
     if (index === null) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight") onIndexChange((index + 1) % images.length);
+      if (event.key === "ArrowRight") onIndexChange((index + 1) % media.length);
       if (event.key === "ArrowLeft") {
-        onIndexChange((index - 1 + images.length) % images.length);
+        onIndexChange((index - 1 + media.length) % media.length);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -946,7 +1045,7 @@ function ProjectLightbox({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [images.length, index, onIndexChange]);
+  }, [media.length, index, onIndexChange]);
 
   return (
     <Dialog
@@ -957,8 +1056,10 @@ function ProjectLightbox({
     >
       <DialogContent fullscreen showCloseButton={false}>
         <DialogTitle className="sr-only">Galería de {projectName}</DialogTitle>
-        <DialogDescription className="sr-only">Imagen ampliada de {projectName}</DialogDescription>
-        {index !== null && (
+        <DialogDescription className="sr-only">
+          Imagen o video ampliado de {projectName}
+        </DialogDescription>
+        {index !== null && activeMedia !== undefined && (
           <div className="lightbox">
             <Button
               variant="floating"
@@ -972,21 +1073,31 @@ function ProjectLightbox({
               variant="floating"
               className="lightbox-prev"
               aria-label="Imagen anterior"
-              onClick={() => onIndexChange((index - 1 + images.length) % images.length)}
+              onClick={() => onIndexChange((index - 1 + media.length) % media.length)}
             >
               <ChevronLeft />
             </Button>
-            <img src={images[index]} alt={`${projectName}, vista ${index + 1}`} />
+            {isVideoMedia(activeMedia) ? (
+              <video
+                src={activeMedia}
+                controls
+                autoPlay
+                playsInline
+                aria-label={`${projectName}, video ${index + 1}`}
+              />
+            ) : (
+              <PortfolioImage src={activeMedia} alt={`${projectName}, vista ${index + 1}`} />
+            )}
             <Button
               variant="floating"
               className="lightbox-next"
               aria-label="Imagen siguiente"
-              onClick={() => onIndexChange((index + 1) % images.length)}
+              onClick={() => onIndexChange((index + 1) % media.length)}
             >
               <ChevronRight />
             </Button>
             <div className="lightbox-count">
-              {index + 1} / {images.length}
+              {index + 1} / {media.length}
             </div>
           </div>
         )}

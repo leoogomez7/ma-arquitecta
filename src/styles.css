@@ -558,6 +558,21 @@ h3 {
 .project-image-link:hover img {
   transform: scale(1.035);
 }
+.project-extra-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.project-extra-gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.project-extra-gallery .gallery-button:hover img {
+  transform: scale(1.025);
+}
 .image-arrow {
   position: absolute;
   right: 20px;
@@ -809,6 +824,12 @@ h3 {
 .gallery-button:hover img {
   transform: scale(1.025);
 }
+.gallery-video {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  background: #000;
+}
 .lightbox-content {
   position: fixed;
   inset: 0;
@@ -833,6 +854,11 @@ h3 {
   justify-content: center;
 }
 .lightbox img {
+  width: calc(100% - 160px);
+  height: 85svh;
+  object-fit: contain;
+}
+.lightbox video {
   width: calc(100% - 160px);
   height: 85svh;
   object-fit: contain;

@@ -41,6 +41,32 @@ describe("Portfolio collections", () => {
     expect(detailsBySlug["jose-marmol"]).toMatchObject({ surface: "70 m2", year: "2021" });
     expect(detailsBySlug["longchamps"]).toMatchObject({ surface: "180 m2", year: "2018" });
   });
+  it("uses the supplied location and typology for every housing project", () => {
+    const homes = projectsForCategory("Proyectos");
+
+    expect(
+      homes.every(
+        (project) =>
+          project.details?.typology === "Vivienda unifamiliar" &&
+          project.details.location !== undefined,
+      ),
+    ).toBe(true);
+    expect(homes.find((project) => project.slug === "lote-610")?.details?.location).toBe(
+      "San Vicente",
+    );
+    expect(homes.find((project) => project.slug === "lote-638")?.details?.location).toBe(
+      "Pte. Perón, Guernica",
+    );
+    expect(homes.find((project) => project.slug === "longchamps")?.details?.location).toBe(
+      "Longchamps",
+    );
+    expect(homes.find((project) => project.slug === "jose-marmol")?.details?.location).toBe(
+      "José Mármol",
+    );
+    expect(homes.find((project) => project.slug === "vivienda-caba")?.details?.location).toBe(
+      "CABA",
+    );
+  });
   it("stores supplied descriptions without inventing data for other projects", () => {
     const projects = projectsForCategory("Proyectos");
     const described = projects.filter((project) => project.details?.description);
@@ -84,6 +110,26 @@ describe("Portfolio collections", () => {
     expect(projectsForCategory("MADesign").map((project) => project.name)).toEqual([
       "Lámparas de diseño",
     ]);
+  });
+
+  it("includes the newly supplied HEIC images, bathroom photo and project videos", () => {
+    const projectsBySlug = Object.fromEntries(
+      projectsForCategory("Proyectos").map((project) => [project.slug, project]),
+    );
+    const interiors = projectsForCategory("Interiores");
+
+    expect(projectsBySlug["lote-1191"]?.image).toContain("IMG_5918.HEIC");
+    expect(projectsBySlug["lote-1191"]?.gallery).toEqual(
+      expect.arrayContaining([expect.stringMatching(/\.HEIC$/), expect.stringMatching(/\.mp4$/)]),
+    );
+    expect(projectsBySlug["lote-31"]?.image).toMatch(/\.HEIC$/);
+    expect(projectsBySlug["lote-610"]?.gallery).toContainEqual(expect.stringMatching(/\.mp4$/));
+    expect(projectsBySlug["lote-638"]?.gallery).toContainEqual(expect.stringMatching(/\.mp4$/));
+    expect(interiors.find((project) => project.slug === "banos")?.gallery).toHaveLength(1);
+    expect(projectsForCategory("MADesign")[0]?.gallery).toHaveLength(2);
+    expect(interiors.find((project) => project.slug === "cocinas")?.gallery[0]).toContain(
+      "Cocina%20vivienda%20Fincas.jpg",
+    );
   });
 });
 describe("Real contact destinations", () => {
