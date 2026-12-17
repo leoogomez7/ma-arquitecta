@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { projectsForCategory } from "@/lib/portfolio";
+import { pageMeta, projectsForCategory } from "@/lib/portfolio";
 import { contactConfig, createWhatsAppConsultationLink } from "@/lib/contact";
 describe("Portfolio collections", () => {
+  it("uses a fixed browser title for every page", () => {
+    const meta = pageMeta("Nombre de la página", "Descripción");
+    expect(meta.meta).toContainEqual({
+      title: "MA Arquitectura & Construcción | Adrogué",
+    });
+  });
   it("lists all housing projects in the requested order with matching local images", () => {
     const projects = projectsForCategory("Proyectos");
     expect(projects.slice(0, 12).map((project) => project.name)).toEqual([

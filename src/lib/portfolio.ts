@@ -283,13 +283,17 @@ export const projects = projectEntries.map((project) => {
 export const projectsForCategory = (category: ProjectCategory) =>
   projects.filter((project) => project.category === category);
 
-export const pageMeta = (title: string, description: string) => ({
-  meta: [
-    { title: `${title} | MA Arquitectura & Construcción` },
-    { name: "description", content: description },
-    { property: "og:title", content: `${title} | MA Arquitectura & Construcción` },
-    { property: "og:description", content: description },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ],
-});
+export const pageMeta = (_title: string, description: string) => {
+  const fixedTitle = "MA Arquitectura & Construcción | Adrogué";
+
+  return {
+    meta: [
+      { title: fixedTitle },
+      { name: "description", content: description },
+      { property: "og:title", content: fixedTitle },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  };
+};
