@@ -504,6 +504,72 @@ h3 {
   color: var(--muted-foreground);
   font-size: 9px;
 }
+.studio-bio {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 70%, transparent);
+}
+.studio-bio h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 400;
+}
+.studio-process {
+  margin-top: 90px;
+  padding-top: 54px;
+  border-top: 1px solid var(--border);
+}
+.process-title {
+  margin: 12px 0 38px;
+  font-family: var(--font-serif);
+  font-size: 47px;
+  font-weight: 400;
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--ink);
+}
+.process-step {
+  min-height: 285px;
+  padding: 22px 22px 12px 0;
+  border-right: 1px solid var(--border);
+}
+.process-step:not(:first-child) {
+  padding-left: 22px;
+}
+.process-step:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+.process-number {
+  display: block;
+  color: var(--primary);
+  font-family: var(--font-serif);
+  font-size: 38px;
+  line-height: 1;
+}
+.process-phase {
+  margin: 20px 0 8px;
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.process-step h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.process-step h3 + p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.75;
+}
 .project-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -985,6 +1051,28 @@ h3 {
 @media (max-width: 800px) {
   .page-width {
     width: calc(100% - 48px);
+  }
+  .studio-process {
+    margin-top: 58px;
+    padding-top: 42px;
+  }
+  .process-title {
+    font-size: 41px;
+    margin-bottom: 28px;
+  }
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+  .process-step,
+  .process-step:not(:first-child),
+  .process-step:last-child {
+    min-height: 0;
+    padding: 22px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .process-step:last-child {
+    border-bottom: 0;
   }
   .desktop-nav {
     display: none;

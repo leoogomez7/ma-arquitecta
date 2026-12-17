@@ -539,8 +539,7 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.4 }}
           >
-            Diseñamos espacios únicos, combinando creatividad, funcionalidad y una mirada
-            arquitectónica contemporánea.
+            Diseñamos espacios únicos, combinando creatividad, funcionalidad y una mirada arquitectónica contemporánea.
           </motion.p>
           <motion.div
             className="hero-actions"
@@ -609,21 +608,38 @@ export function StudioSection({ full = false }: { full?: boolean }) {
             <br />
             <em>Una manera de habitar.</em>
           </h2>
-          <p className="section-copy">
-            “Creemos en una arquitectura que va más allá de construir espacios: crea experiencias.”
-          </p>
-          <p className="section-copy mt-5">
-            Diseñamos espacios únicos, combinando creatividad, funcionalidad y una mirada
-            arquitectónica contemporánea. Cada idea comienza con escuchar; cada espacio, con
-            entender cómo querés habitarlo.
-          </p>
           {full ? (
             <>
-              <div className="mt-8 border-t border-primary pt-6">
-                <h3 className="text-3xl">MA Arquitectura & Construcción</h3>
-                <p className="section-copy mt-3">
-                  La presentación personal, formación y trayectoria del estudio se incorporarán con
-                  la información proporcionada por su titular.
+              <div className="studio-bio">
+                <h3>Sobre mí</h3>
+                <p className="section-copy">
+                  Soy Mercedes Araujo, arquitecta graduada de la Facultad de Arquitectura, Diseño y
+                  Urbanismo de la Universidad de Buenos Aires (FADU – UBA).
+                </p>
+                <p className="section-copy mt-5">
+                  Mi pasión por la arquitectura nace de la posibilidad de transformar ideas y
+                  necesidades en espacios que mejoren la calidad de vida de las personas.
+                </p>
+              </div>
+              <div className="studio-bio">
+                <h3>Nuestro estudio</h3>
+                <p className="section-copy">
+                  Somos un estudio de arquitectura especializado en el diseño de viviendas
+                  unifamiliares y arquitectura de interiores.
+                </p>
+                <p className="section-copy mt-5">
+                  Entendemos que cada cliente es único y, por lo tanto, cada proyecto debe tener su
+                  propia identidad. Diseñamos espacios funcionales, cálidos y personalizados,
+                  prestando especial atención a los detalles, la materialidad, la iluminación
+                  natural, el asoleamiento y el confort.
+                </p>
+                <p className="section-copy mt-5">
+                  Buscamos un equilibrio entre la estética, la funcionalidad y las necesidades de
+                  quienes habitarán cada espacio.
+                </p>
+                <p className="section-copy mt-5">
+                  Nuestro compromiso es acompañarte de principio a fin, desde las primeras ideas
+                  hasta la materialización de tu proyecto.
                 </p>
               </div>
               <Button variant="editorial" asChild>
@@ -633,14 +649,69 @@ export function StudioSection({ full = false }: { full?: boolean }) {
               </Button>
             </>
           ) : (
-            <Button variant="editorial" asChild>
-              <Link to="/estudio">
-                CONOCER NUESTRA MIRADA <ArrowUpRight />
-              </Link>
-            </Button>
+            <>
+              <p className="section-copy">
+                Diseñamos espacios únicos, combinando creatividad, funcionalidad y una mirada
+                arquitectónica contemporánea.
+              </p>
+              <Button variant="editorial" asChild>
+                <Link to="/estudio">
+                  CONOCER NUESTRA MIRADA <ArrowUpRight />
+                </Link>
+              </Button>
+            </>
           )}
         </Reveal>
       </div>
+      {full && (
+        <div className="page-width studio-process">
+          <Reveal>
+            <div className="eyebrow">02 / EL PROCESO</div>
+            <h2 className="process-title">¿Cómo trabajamos?</h2>
+          </Reveal>
+          <div className="process-grid">
+            {[
+              {
+                number: "01",
+                phase: "INICIO",
+                title: "Nos conocemos",
+                copy: "Escuchamos tus necesidades, ideas y expectativas para comprender tu manera de habitar y comenzar a construir juntos tu proyecto.",
+              },
+              {
+                number: "02",
+                phase: "ANTEPROYECTO",
+                title: "Diseñamos tus ideas",
+                copy: "Desarrollamos una propuesta personalizada mediante planos, croquis, volumetrías e imágenes 3D, contemplando tus necesidades y presupuesto de inversión.",
+              },
+              {
+                number: "03",
+                phase: "PROYECTO",
+                title: "Definimos cada detalle",
+                copy: "Elaboramos la documentación técnica necesaria para la ejecución de la obra y gestionamos los trámites municipales correspondientes.",
+              },
+              {
+                number: "04",
+                phase: "CONSTRUCCIÓN",
+                title: "Hacemos realidad tu proyecto",
+                copy: "Nos encargamos de la ejecución, coordinación y seguimiento de la obra, cuidando cada detalle y respetando la esencia del diseño proyectado.",
+              },
+              {
+                number: "05",
+                phase: "POSOBRA",
+                title: "Seguimos acompañándote",
+                copy: "Nuestro compromiso no termina con la entrega. Continuamos acompañándote para atender los ajustes que puedan surgir y contribuir a que disfrutes plenamente de tu nuevo espacio.",
+              },
+            ].map((step, index) => (
+              <Reveal className="process-step" delay={index * 0.07} key={step.number}>
+                <span className="process-number">{step.number}</span>
+                <p className="process-phase">{step.phase}</p>
+                <h3>{step.title}</h3>
+                <p>{step.copy}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
