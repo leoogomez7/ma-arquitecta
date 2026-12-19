@@ -92,6 +92,8 @@ GOOGLE_PLACES_API_KEY=tu_clave_de_servidor
 
 Habilita Places API (New) y restringe la clave a esa API. No incluyas la clave en el código ni en el repositorio.
 
+Las variables configuradas en Vercel no se cargan automáticamente al ejecutar el proyecto localmente. Para sincronizarlas, vincula el proyecto con Vercel y ejecuta `vercel env pull .env.local`; luego reinicia el servidor de desarrollo. Después de agregar o cambiar la variable en Vercel, crea un nuevo deploy y confirma que esté disponible para el entorno (Production o Preview) que estás revisando.
+
 📁 Estructura del Proyecto
 ```
 ├── public/               # Recursos estáticos (logotipos, iconos, favicons, imágenes públicas)
