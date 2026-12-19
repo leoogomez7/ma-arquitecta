@@ -698,8 +698,12 @@ export function StudioSection({ full = false }: { full?: boolean }) {
           ) : (
             <>
               <p className="section-copy">
-                Diseñamos espacios únicos, combinando creatividad, funcionalidad y una mirada
-                arquitectónica contemporánea.
+                Soy Mercedes Araujo, arquitecta graduada de la Facultad de Arquitectura, Diseño y
+                Urbanismo de la Universidad de Buenos Aires (FADU – UBA).
+              </p>
+              <p className="section-copy mt-5">
+                Mi pasión por la arquitectura nace de la posibilidad de transformar ideas y
+                necesidades en espacios que mejoren la calidad de vida de las personas.
               </p>
               <Button variant="editorial" asChild>
                 <Link to="/estudio">

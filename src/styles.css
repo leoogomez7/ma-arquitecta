@@ -611,6 +611,7 @@ h3 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 48px;
 }
 .collection-grid {
@@ -630,16 +631,17 @@ h3 {
   position: relative;
   overflow: hidden;
   width: 100%;
+  height: 360px;
   padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
   text-align: left;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 .project-image-link img {
   width: 100%;
-  height: 360px;
+  height: 100%;
   object-fit: cover;
   transition: transform 0.7s;
 }
@@ -925,6 +927,7 @@ h3 {
   height: auto;
   border-radius: 0;
   overflow: hidden;
+  cursor: pointer;
 }
 .gallery-button img {
   width: 100%;
@@ -1221,7 +1224,7 @@ h3 {
     gap: 32px;
     grid-template-columns: 1fr;
   }
-  .project-image-link img {
+  .project-image-link {
     height: 350px;
   }
   .project-info h3 {
