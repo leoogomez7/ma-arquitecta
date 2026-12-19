@@ -1,4 +1,5 @@
 import fachadaPuestaEnValor from "@/assets/FACHADA PUESTA EN VALOR/Vivienda Azopardo.png";
+import estudioPortrait from "@/assets/estudio.jpeg";
 import fachadaPuestaEnValorInterior from "@/assets/FACHADA PUESTA EN VALOR/IMG-20240503-WA0015.jpg";
 import fachadaPuestaEnValorExterior from "@/assets/FACHADA PUESTA EN VALOR/IMG_20240628_180121_273.jpg";
 import banoLucarna from "@/assets/INTERIORES/Baño lucarna.jpg";
@@ -50,7 +51,7 @@ const lote1191OtraVista = "/portfolio/LOTE 1191 SC/Copia de IMG_5887.HEIC";
 const lote1191ContraFachada = "/portfolio/LOTE 1191 SC/IMG_5918.HEIC";
 const lote31Fachada = "/portfolio/LOTE 31 SC/IMG_5868.HEIC";
 
-export { lote610 as heroImage, cocinaIsla as studioImage };
+export { lote610 as heroImage, estudioPortrait as studioImage };
 
 export type ProjectCategory = "Proyectos" | "Interiores" | "MADesign";
 

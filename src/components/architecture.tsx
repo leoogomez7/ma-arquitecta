@@ -594,12 +594,12 @@ export function StudioSection({ full = false }: { full?: boolean }) {
           <img
             className="studio-image"
             src={studioImage}
-            alt="Cocina con isla de un proyecto de interiorismo"
+            alt="Mercedes Araujo, arquitecta responsable de MA Arquitectura"
             width={1440}
             height={1088}
             loading="lazy"
           />
-          <p className="studio-caption">INTERIORISMO · COCINA CON ISLA</p>
+          <p className="studio-caption">Mercedes Araujo · Arquitecta</p>
         </Reveal>
         <Reveal className="studio-text" delay={0.15}>
           <div className="eyebrow">01 / EL ESTUDIO</div>
