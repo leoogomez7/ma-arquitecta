@@ -1021,7 +1021,7 @@ export function PortfolioCategoryPage({
   const items = projectsForCategory(category);
   return (
     <SiteShell>
-      <section className="inner-page section">
+      <section className={`inner-page section${category === "Proyectos" ? " projects-page" : ""}`}>
         <div className="page-width">
           <Reveal>
             <div className="eyebrow">PORTFOLIO / {category.toUpperCase()}</div>

@@ -844,6 +844,9 @@ h3 {
   margin-top: 14px;
   margin-bottom: 26px;
 }
+.projects-page .page-description {
+  max-width: none;
+}
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -1095,6 +1098,12 @@ h3 {
   }
   .hero h1 {
     font-size: 65px;
+  }
+}
+@media (min-width: 801px) {
+  .projects-page .page-description {
+    font-size: clamp(9px, 1vw, 12px);
+    white-space: nowrap;
   }
 }
 @media (max-width: 800px) {
