@@ -5,7 +5,8 @@ export const Route = createFileRoute("/proyectos/")({
   head: () =>
     pageMeta(
       "Proyectos",
-      "Viviendas, estudios y proyectos arquitectónicos del portfolio de MA Arquitectura & Construcción.",
+      "Conocé viviendas y obras de MA Arquitectura & Construcción: proyectos arquitectónicos pensados para cada cliente y su forma de habitar.",
+      "/proyectos",
     ),
   component: ProjectsPage,
 });

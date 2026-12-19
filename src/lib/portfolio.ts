@@ -15,7 +15,10 @@ import joseMarmolLateral from "@/assets/JOSE MARMOL/vista lateral izquierda Jose
 import longchampsEstructura from "@/assets/LONGCHAMPS/estructura.jpg";
 import longchampsFachada from "@/assets/LONGCHAMPS/Longchamps.jpg";
 import lote1191 from "@/assets/LOTE 1191 SC/fachada 1191.jpeg";
+import lote1191OtraVista from "@/assets/LOTE 1191 SC/Copia-de-IMG_5887.jpg";
+import lote1191ContraFachada from "@/assets/LOTE 1191 SC/IMG_5918.jpg";
 import lote1191Video from "@/assets/LOTE 1191 SC/20230809_125317.mp4";
+import lote31Fachada from "@/assets/LOTE 31 SC/IMG_5868.jpg";
 import lote31PlantaAlta from "@/assets/LOTE 31 SC/Lote 31 PA web.jpg";
 import lote31PlantaBaja from "@/assets/LOTE 31 SC/Lote 31 PB web.jpg";
 import lote35Implantacion from "@/assets/LOTE 35 SC/Implantacion.png";
@@ -46,10 +49,6 @@ import adrogueBarra from "@/assets/OBRA ADROGUE/Barra de Hierro - Adrogue.jpg";
 import adrogueObra from "@/assets/OBRA ADROGUE/WhatsApp Image 2025-11-20 at 14.06.29.jpeg";
 import viviendaCaba from "@/assets/PROYECTO CABA/11-11.png";
 import lote379 from "@/assets/PROYECTO SL/lote 379 vista lateral izquierda.jpg";
-
-const lote1191OtraVista = "/portfolio/LOTE 1191 SC/Copia de IMG_5887.HEIC";
-const lote1191ContraFachada = "/portfolio/LOTE 1191 SC/IMG_5918.HEIC";
-const lote31Fachada = "/portfolio/LOTE 31 SC/IMG_5868.HEIC";
 
 export { lote610 as heroImage, estudioPortrait as studioImage };
 
@@ -127,8 +126,8 @@ const projectEntries: Project[] = [
     slug: "lote-1191",
     name: "Lote 1191",
     category: "Proyectos",
-    image: lote1191OtraVista,
-    gallery: [lote1191, lote1191ContraFachada, lote1191Video],
+    image: lote1191,
+    gallery: [lote1191OtraVista, lote1191ContraFachada, lote1191Video],
     details: {
       surface: "194 m2",
       year: "2022",
@@ -284,17 +283,21 @@ export const projects = projectEntries.map((project) => {
 export const projectsForCategory = (category: ProjectCategory) =>
   projects.filter((project) => project.category === category);
 
-export const pageMeta = (_title: string, description: string) => {
-  const fixedTitle = "MA Arquitectura & Construcción | Adrogué";
+export const siteOrigin = "https://ma-arquitecta.vercel.app";
 
+export const pageMeta = (title: string, description: string, pathname: string) => {
+  const pageTitle = `${title} | MA Arquitectura & Construcción`;
+  const canonicalUrl = new URL(pathname, siteOrigin).toString();
   return {
     meta: [
-      { title: fixedTitle },
+      { title: pageTitle },
       { name: "description", content: description },
-      { property: "og:title", content: fixedTitle },
+      { property: "og:title", content: pageTitle },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: canonicalUrl },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: canonicalUrl }],
   };
 };

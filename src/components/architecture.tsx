@@ -808,19 +808,31 @@ export function ProjectItem({ project, index = 0 }: { project: Project; index?: 
         </div>
       )}
       <div className="project-info">
-        <div>
-          <h3>
-            <Link to="/proyectos/$slug" params={{ slug: project.slug }}>
-              {project.name}
-            </Link>
-          </h3>
-          <p>{project.category.toUpperCase()}</p>
-        </div>
-        <div className="project-meta">
-          MA ARQUITECTURA & CONSTRUCCIÓN
-          <br />
-          <span className="inline-block mt-2">DISEÑO & ESPACIO</span>
-        </div>
+        <h3>
+          <Link to="/proyectos/$slug" params={{ slug: project.slug }}>
+            {project.name}
+          </Link>
+        </h3>
+        {project.category === "Proyectos" && (
+          <dl className="project-facts">
+            <div>
+              <dt>UBICACIÓN</dt>
+              <dd>{project.details?.location || "A completar"}</dd>
+            </div>
+            <div>
+              <dt>SUPERFICIE</dt>
+              <dd>{project.details?.surface || "A completar"}</dd>
+            </div>
+            <div>
+              <dt>AÑO</dt>
+              <dd>{project.details?.year || "A completar"}</dd>
+            </div>
+            <div>
+              <dt>TIPOLOGÍA</dt>
+              <dd>{project.details?.typology || "A completar"}</dd>
+            </div>
+          </dl>
+        )}
       </div>
       <ProjectLightbox
         projectName={project.name}
@@ -1057,6 +1069,8 @@ export function ProjectDetail({ project }: { project: Project }) {
             alt={project.name}
             width={1920}
             height={1088}
+            loading="eager"
+            fetchPriority="high"
           />
         </button>
         <div className="page-width">

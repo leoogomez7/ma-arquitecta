@@ -13,18 +13,21 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageMeta(
       "Arquitectura & Construcción",
-      "MA Arquitectura & Construcción. Espacios que inspiran. Arquitectura que trasciende. Proyectos e interiorismo con identidad.",
+      "Estudio de arquitectura y construcción. Diseñamos viviendas, espacios interiores y proyectos con identidad, funcionalidad y atención al detalle.",
+      "/",
     ),
   component: Index,
 });
 function Index() {
   return (
-    <SiteShell>
-      <Hero />
-      <StudioSection />
-      <ProjectsSection />
-      <ContactSection />
+    <>
+      <SiteShell>
+        <Hero />
+        <StudioSection />
+        <ProjectsSection />
+        <ContactSection />
+      </SiteShell>
       <GoogleReviewsSection />
-    </SiteShell>
+    </>
   );
 }

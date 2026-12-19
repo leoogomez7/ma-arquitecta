@@ -5,7 +5,8 @@ export const Route = createFileRoute("/estudio")({
   head: () =>
     pageMeta(
       "El estudio",
-      "La mirada de MA Arquitectura & Construcción: arquitectura, interiorismo y una forma sensible de pensar los espacios.",
+      "Conocé a Mercedes Araujo y la mirada de MA Arquitectura & Construcción: arquitectura, interiorismo y diseño de espacios con identidad.",
+      "/estudio",
     ),
   component: StudioPage,
 });

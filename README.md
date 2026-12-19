@@ -82,6 +82,10 @@ npm run build
 bun run build
 ```
 
+### Indexación en Google
+
+El sitio incluye la etiqueta de verificación de Google Search Console, metadatos por página y un sitemap en `/sitemap.xml`. `robots.txt` permite el rastreo y declara el sitemap. Después de desplegar, verifica la propiedad en Search Console y envía `https://ma-arquitecta.vercel.app/sitemap.xml` desde la sección **Sitemaps**. La indexación y su tiempo dependen de Google.
+
 ### Reseñas de Google
 
 El Home muestra las reseñas mediante el widget de Elfsight. El identificador y el script de instalación del widget se encuentran en `src/components/architecture.tsx`; la carga del script se realiza en el navegador.

@@ -5,7 +5,8 @@ export const Route = createFileRoute("/contacto")({
   head: () =>
     pageMeta(
       "Contacto",
-      "Tu próximo proyecto comienza con una idea. Contanos qué estás imaginando a MA Arquitectura & Construcción.",
+      "Contactá a MA Arquitectura & Construcción para conversar sobre tu proyecto de vivienda, obra, reforma o diseño de interiores.",
+      "/contacto",
     ),
   component: ContactPage,
 });

@@ -2,10 +2,15 @@ import { describe, expect, it } from "vitest";
 import { pageMeta, projectsForCategory } from "@/lib/portfolio";
 import { contactConfig, createWhatsAppConsultationLink } from "@/lib/contact";
 describe("Portfolio collections", () => {
-  it("uses a fixed browser title for every page", () => {
-    const meta = pageMeta("Nombre de la página", "Descripción");
+  it("uses page-specific titles, descriptions and canonical URLs", () => {
+    const meta = pageMeta("Nombre de la página", "Descripción", "/pagina");
     expect(meta.meta).toContainEqual({
-      title: "MA Arquitectura & Construcción | Adrogué",
+      title: "Nombre de la página | MA Arquitectura & Construcción",
+    });
+    expect(meta.meta).toContainEqual({ name: "description", content: "Descripción" });
+    expect(meta.links).toContainEqual({
+      rel: "canonical",
+      href: "https://ma-arquitecta.vercel.app/pagina",
     });
   });
   it("lists all housing projects in the requested order with matching local images", () => {
@@ -124,14 +129,15 @@ describe("Portfolio collections", () => {
     );
     const interiors = projectsForCategory("Interiores");
 
-    expect(projectsBySlug["lote-1191"]?.image).toContain("Copia de IMG_5887.HEIC");
+    expect(projectsBySlug["lote-1191"]?.image).toContain("fachada%201191.jpeg");
     expect(projectsBySlug["lote-1191"]?.gallery).toEqual(
       expect.arrayContaining([
-        expect.stringContaining("IMG_5918.HEIC"),
+        expect.stringContaining("Copia-de-IMG_5887.jpg"),
+        expect.stringContaining("IMG_5918.jpg"),
         expect.stringMatching(/\.mp4$/),
       ]),
     );
-    expect(projectsBySlug["lote-31"]?.image).toContain("IMG_5868.HEIC");
+    expect(projectsBySlug["lote-31"]?.image).toContain("IMG_5868.jpg");
     expect(projectsBySlug["lote-31"]?.gallery).toEqual([
       expect.stringContaining("Lote%2031%20PA%20web.jpg"),
       expect.stringContaining("Lote%2031%20PB%20web.jpg"),

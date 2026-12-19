@@ -83,6 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Arquitectura contemporánea e interiorismo. Espacios con identidad.",
       },
       { name: "author", content: "MA Arquitectura & Construcción" },
+      {
+        name: "google-site-verification",
+        content: "T2IFNsSSGhSAF5JqtR-bhBUrI8t7y2jWNVRedEmgG7w",
+      },
+      { name: "robots", content: "index,follow" },
       { property: "og:title", content: "MA Arquitectura & Construcción | Adrogué" },
       {
         property: "og:description",
