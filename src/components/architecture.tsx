@@ -21,6 +21,7 @@ import {
   ChevronDown,
   ZoomIn,
   Mail,
+  Star,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -521,6 +522,16 @@ function ElfsightGoogleReviews() {
   );
 }
 
+export function GoogleReviewsSection() {
+  return (
+    <section className="google-reviews-section" aria-label="Opiniones de Google">
+      <div className="page-width">
+        <ElfsightGoogleReviews />
+      </div>
+    </section>
+  );
+}
+
 export function Hero() {
   const reduced = useReducedMotion();
   return (
@@ -602,13 +613,22 @@ export function Hero() {
             <span>INTERIORISMO</span>
             <span>DISEÑO INTEGRAL</span>
           </div>
+          <a
+            className="google-rating-link"
+            href="https://www.google.com/maps/place/MA+arquitectura+%26+construcci%C3%B3n/@-38.45155,-63.5989752,4z/data=!4m8!3m7!1s0xa1d33941e5a99a6d:0x22e619e85efe18c3!8m2!3d-38.45155!4d-63.5989752!9m1!1b1!16s%2Fg%2F11whhq271z?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="5 estrellas y 3 opiniones en Google. Ver las reseñas."
+          >
+            <span className="google-rating-stars" aria-hidden="true">
+              {Array.from({ length: 5 }, (_, index) => (
+                <Star key={index} size={13} fill="currentColor" />
+              ))}
+            </span>
+            <span>5 estrellas · 3 opiniones</span>
+          </a>
         </div>
       </div>
-      <section className="google-reviews-section" aria-label="Opiniones de Google">
-        <div className="page-width">
-          <ElfsightGoogleReviews />
-        </div>
-      </section>
     </>
   );
 }

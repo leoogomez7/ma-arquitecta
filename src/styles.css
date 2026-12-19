@@ -440,6 +440,23 @@ h3 {
   font-size: 9px;
   color: var(--foreground);
 }
+.google-rating-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--foreground);
+  font-size: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.google-rating-link:hover {
+  color: var(--primary);
+}
+.google-rating-stars {
+  display: inline-flex;
+  gap: 1px;
+  color: #d39a3c;
+}
 .google-reviews-section {
   padding-block: 28px;
   background: var(--background);
