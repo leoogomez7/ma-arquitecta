@@ -8,8 +8,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig(({ mode }) => {
   const localEnv = loadEnv(mode, process.cwd(), "");
-  if (!process.env.GOOGLE_PLACES_API_KEY && localEnv.GOOGLE_PLACES_API_KEY) {
-    process.env.GOOGLE_PLACES_API_KEY = localEnv.GOOGLE_PLACES_API_KEY;
+  if (!process.env["GOOGLE_PLACES_API_KEY"] && localEnv["GOOGLE_PLACES_API_KEY"]) {
+    process.env["GOOGLE_PLACES_API_KEY"] = localEnv["GOOGLE_PLACES_API_KEY"];
   }
 
   return {

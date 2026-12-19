@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { setResponseHeaders } from "@tanstack/react-start/server";
+import { setResponseHeader } from "@tanstack/react-start/server";
 
 export const googleReviewsUrl = "https://maps.app.goo.gl/723xbHMXUCQqX3nL6";
 const googlePlaceId = "ChIJbZqp5UE506ERwxj-XugZ5iI";
@@ -31,7 +31,7 @@ export function parseGoogleReviewSummary(payload: unknown): GoogleReviewSummary 
 }
 
 export const getGoogleReviewSummary = createServerFn({ method: "GET" }).handler(async () => {
-  const apiKey = process.env.GOOGLE_PLACES_API_KEY;
+  const apiKey = process.env["GOOGLE_PLACES_API_KEY"];
 
   if (!apiKey) {
     console.error("Google Places configuration is missing GOOGLE_PLACES_API_KEY.");
@@ -55,8 +55,9 @@ export const getGoogleReviewSummary = createServerFn({ method: "GET" }).handler(
   }
 
   const summary = parseGoogleReviewSummary(await response.json());
-  setResponseHeaders({
-    "Cache-Control": "public, max-age=300, s-maxage=21600, stale-while-revalidate=86400",
-  });
+  setResponseHeader(
+    "cache-control",
+    "public, max-age=300, s-maxage=21600, stale-while-revalidate=86400",
+  );
   return summary;
 });
