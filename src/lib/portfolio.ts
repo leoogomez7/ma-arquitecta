@@ -45,7 +45,7 @@ import lamparasJapandi from "@/assets/Madesign/Lamparas Japandi.jpg";
 import adrogueBarra from "@/assets/OBRA ADROGUE/Barra de Hierro - Adrogue.jpg";
 import adrogueObra from "@/assets/OBRA ADROGUE/WhatsApp Image 2025-11-20 at 14.06.29.jpeg";
 import viviendaCaba from "@/assets/PROYECTO CABA/11-11.png";
-import lote1079 from "@/assets/PROYECTO SL/lote 379 vista lateral izquierda.jpg";
+import lote379 from "@/assets/PROYECTO SL/lote 379 vista lateral izquierda.jpg";
 
 const lote1191OtraVista = "/portfolio/LOTE 1191 SC/Copia de IMG_5887.HEIC";
 const lote1191ContraFachada = "/portfolio/LOTE 1191 SC/IMG_5918.HEIC";
@@ -115,7 +115,7 @@ const projectEntries: Project[] = [
     name: "Lote 31",
     category: "Proyectos",
     image: lote31Fachada,
-    gallery: [lote31PlantaBaja, lote31PlantaAlta],
+    gallery: [lote31PlantaAlta, lote31PlantaBaja],
     details: {
       surface: "193 m2",
       year: "2021",
@@ -127,8 +127,8 @@ const projectEntries: Project[] = [
     slug: "lote-1191",
     name: "Lote 1191",
     category: "Proyectos",
-    image: lote1191ContraFachada,
-    gallery: [lote1191, lote1191OtraVista, lote1191Video],
+    image: lote1191OtraVista,
+    gallery: [lote1191, lote1191ContraFachada, lote1191Video],
     details: {
       surface: "194 m2",
       year: "2022",
@@ -232,10 +232,10 @@ const projectEntries: Project[] = [
     },
   },
   {
-    slug: "lote-1079",
-    name: "Lote 1079",
+    slug: "lote-379",
+    name: "Lote 379",
     category: "Proyectos",
-    image: lote1079,
+    image: lote379,
     gallery: [],
   },
   {

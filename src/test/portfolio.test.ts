@@ -107,7 +107,7 @@ describe("Portfolio collections", () => {
       "José Mármol",
       "Fachada puesta en valor",
       "Vivienda CABA",
-      "Lote 1079",
+      "Lote 379",
     ]);
     expect(projectsForCategory("Interiores").map((project) => project.name)).toEqual([
       "Cocinas",
@@ -124,11 +124,24 @@ describe("Portfolio collections", () => {
     );
     const interiors = projectsForCategory("Interiores");
 
-    expect(projectsBySlug["lote-1191"]?.image).toContain("IMG_5918.HEIC");
+    expect(projectsBySlug["lote-1191"]?.image).toContain("Copia de IMG_5887.HEIC");
     expect(projectsBySlug["lote-1191"]?.gallery).toEqual(
-      expect.arrayContaining([expect.stringMatching(/\.HEIC$/), expect.stringMatching(/\.mp4$/)]),
+      expect.arrayContaining([
+        expect.stringContaining("IMG_5918.HEIC"),
+        expect.stringMatching(/\.mp4$/),
+      ]),
     );
-    expect(projectsBySlug["lote-31"]?.image).toMatch(/\.HEIC$/);
+    expect(projectsBySlug["lote-31"]?.image).toContain("IMG_5868.HEIC");
+    expect(projectsBySlug["lote-31"]?.gallery).toEqual([
+      expect.stringContaining("Lote%2031%20PA%20web.jpg"),
+      expect.stringContaining("Lote%2031%20PB%20web.jpg"),
+    ]);
+    expect(projectsBySlug["adrogue"]?.image).toContain(
+      "WhatsApp%20Image%202025-11-20%20at%2014.06.29.jpeg",
+    );
+    expect(projectsBySlug["adrogue"]?.gallery[0]).toContain(
+      "Barra%20de%20Hierro%20-%20Adrogue.jpg",
+    );
     expect(projectsBySlug["lote-610"]?.gallery).toContainEqual(expect.stringMatching(/\.mp4$/));
     expect(projectsBySlug["lote-638"]?.gallery).toContainEqual(expect.stringMatching(/\.mp4$/));
     expect(interiors.find((project) => project.slug === "banos")?.gallery).toHaveLength(1);

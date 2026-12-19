@@ -16,5 +16,5 @@ export const Route = createFileRoute("/proyectos/$slug")({
 });
 function Detail() {
   const project = Route.useLoaderData();
-  return <ProjectDetail project={project} />;
+  return <ProjectDetail key={project.slug} project={project} />;
 }

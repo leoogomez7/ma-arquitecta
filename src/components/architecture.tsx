@@ -602,7 +602,7 @@ export function StudioSection({ full = false }: { full?: boolean }) {
           <p className="studio-caption">Mercedes Araujo · Arquitecta</p>
         </Reveal>
         <Reveal className="studio-text" delay={0.15}>
-          <div className="eyebrow">01 / EL ESTUDIO</div>
+          <div className="eyebrow">EL ESTUDIO</div>
           <h2 className="section-title">
             Una forma de mirar.
             <br />
@@ -666,7 +666,7 @@ export function StudioSection({ full = false }: { full?: boolean }) {
       {full && (
         <div className="page-width studio-process">
           <Reveal>
-            <div className="eyebrow">02 / EL PROCESO</div>
+            <div className="eyebrow">EL PROCESO</div>
             <h2 className="process-title">¿Cómo trabajamos?</h2>
           </Reveal>
           <div className="process-grid">
@@ -793,7 +793,7 @@ export function ProjectsSection() {
       <div className="page-width">
         <Reveal className="section-heading">
           <div>
-            <div className="eyebrow">02 / PROYECTOS</div>
+            <div className="eyebrow">PROYECTOS</div>
             <h2 className="section-title">
               Arquitectura para <em>habitar.</em>
             </h2>
@@ -820,7 +820,7 @@ export function ContactSection({ compact = false }: { compact?: boolean }) {
     <section className={`section${compact ? " project-contact" : ""}`} id="consulta">
       <div className="page-width contact-grid">
         <Reveal>
-          <div className="eyebrow">03 / CONTACTO</div>
+          <div className="eyebrow">CONTACTO</div>
           <h2 className="section-title">
             Tu próximo proyecto
             <br />
