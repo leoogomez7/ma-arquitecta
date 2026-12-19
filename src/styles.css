@@ -440,6 +440,28 @@ h3 {
   font-size: 9px;
   color: var(--foreground);
 }
+.google-reviews {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.google-reviews:hover {
+  color: var(--foreground);
+}
+.google-review-stars {
+  display: inline-flex;
+  gap: 1px;
+  color: #d39a3c;
+}
+.google-review-summary strong,
+.google-review-source {
+  color: var(--foreground);
+  font-weight: 600;
+}
 .disciplines span + span::before {
   content: "·";
   color: var(--primary);

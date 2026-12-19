@@ -82,6 +82,16 @@ npm run build
 bun run build
 ```
 
+### Calificación de Google
+
+La calificación y la cantidad de opiniones se consultan desde Google Places API (New). Configura esta variable en `.env.local` para desarrollo y en el entorno del servidor para despliegue (por ejemplo, Vercel):
+
+```env
+GOOGLE_PLACES_API_KEY=tu_clave_de_servidor
+```
+
+Habilita Places API (New) y restringe la clave a esa API. No incluyas la clave en el código ni en el repositorio.
+
 📁 Estructura del Proyecto
 ```
 ├── public/               # Recursos estáticos (logotipos, iconos, favicons, imágenes públicas)

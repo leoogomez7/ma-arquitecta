@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
@@ -21,6 +22,7 @@ import {
   ChevronDown,
   ZoomIn,
   Mail,
+  Star,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -33,6 +35,7 @@ import {
   type ProjectCategory,
 } from "@/lib/portfolio";
 import { contactConfig, createWhatsAppConsultationLink } from "@/lib/contact";
+import { getGoogleReviewSummary, googleReviewsUrl } from "@/lib/google-reviews";
 
 type NavTo = "/" | "/estudio" | "/proyectos" | "/interiores" | "/madesign" | "/contacto";
 type NavItem = { label: string; to: NavTo; category?: ProjectCategory };
@@ -500,6 +503,61 @@ export function SiteShell({
   );
 }
 
+function GoogleReviewsBadge() {
+  const { data, error, isPending } = useQuery({
+    queryKey: ["google-review-summary"],
+    queryFn: () => getGoogleReviewSummary(),
+    staleTime: 6 * 60 * 60 * 1000,
+    retry: false,
+  });
+  const rating = data?.rating.toLocaleString("es-AR", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+
+  useEffect(() => {
+    if (error) console.error("No se pudo cargar la valoración de Google.", error);
+  }, [error]);
+
+  return (
+    <a
+      className="google-reviews"
+      href={googleReviewsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={
+        data
+          ? `${rating} estrellas, ${data.reviewCount} opiniones en Google. Ver perfil.`
+          : "Ver el perfil de MA Arquitectura & Construcción en Google"
+      }
+    >
+      {data ? (
+        <>
+          <span className="google-review-stars" aria-hidden="true">
+            {Array.from({ length: 5 }, (_, index) => (
+              <Star
+                key={index}
+                size={14}
+                fill={index < Math.round(data.rating) ? "currentColor" : "none"}
+              />
+            ))}
+          </span>
+          <span className="google-review-summary">
+            <strong>{rating}</strong> · {data.reviewCount.toLocaleString("es-AR")} opiniones
+          </span>
+          <span className="google-review-source">Google</span>
+        </>
+      ) : (
+        <span aria-live="polite">
+          {isPending
+            ? "Cargando valoración de Google…"
+            : "No se pudo cargar la valoración · Ver en Google"}
+        </span>
+      )}
+    </a>
+  );
+}
+
 export function Hero() {
   const reduced = useReducedMotion();
   return (
@@ -539,7 +597,8 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.4 }}
           >
-            Diseñamos espacios únicos, combinando creatividad, funcionalidad y una mirada arquitectónica contemporánea.
+            Diseñamos espacios únicos, combinando creatividad, funcionalidad y una mirada
+            arquitectónica contemporánea.
           </motion.p>
           <motion.div
             className="hero-actions"
@@ -580,6 +639,7 @@ export function Hero() {
             <span>INTERIORISMO</span>
             <span>DISEÑO INTEGRAL</span>
           </div>
+          <GoogleReviewsBadge />
         </div>
       </div>
     </>
