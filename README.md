@@ -82,17 +82,9 @@ npm run build
 bun run build
 ```
 
-### Calificación de Google
+### Reseñas de Google
 
-La calificación y la cantidad de opiniones se consultan desde Google Places API (New). Configura esta variable en `.env.local` para desarrollo y en el entorno del servidor para despliegue (por ejemplo, Vercel):
-
-```env
-GOOGLE_PLACES_API_KEY=tu_clave_de_servidor
-```
-
-Habilita Places API (New) y restringe la clave a esa API. No incluyas la clave en el código ni en el repositorio.
-
-Las variables configuradas en Vercel no se cargan automáticamente al ejecutar el proyecto localmente. Para sincronizarlas, vincula el proyecto con Vercel y ejecuta `vercel env pull .env.local`; luego reinicia el servidor de desarrollo. Después de agregar o cambiar la variable en Vercel, crea un nuevo deploy y confirma que esté disponible para el entorno (Production o Preview) que estás revisando.
+El Home muestra las reseñas mediante el widget de Elfsight. El identificador y el script de instalación del widget se encuentran en `src/components/architecture.tsx`; la carga del script se realiza en el navegador.
 
 📁 Estructura del Proyecto
 ```
