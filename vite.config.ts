@@ -24,6 +24,12 @@ export default defineConfig({
               headers: { "cache-control": "public, max-age=0, must-revalidate" },
               continue: true,
             },
+            { handle: "filesystem" },
+            {
+              src: "/assets/(.*)",
+              status: 404,
+              headers: { "cache-control": "no-store" },
+            },
           ],
         },
       },
