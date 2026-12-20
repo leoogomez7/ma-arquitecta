@@ -880,10 +880,7 @@ export function ProjectsSection() {
 export function ContactSection({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState("");
   return (
-    <section
-      className={`section${compact ? " contact-section-compact" : ""}`}
-      id="consulta"
-    >
+    <section className={`section${compact ? " contact-section-compact" : ""}`} id="consulta">
       <div className="page-width contact-grid">
         <Reveal>
           <div className="eyebrow">CONTACTO</div>
@@ -1024,7 +1021,9 @@ export function PortfolioCategoryPage({
   const items = projectsForCategory(category);
   return (
     <SiteShell>
-      <section className={`inner-page section${category === "Proyectos" ? " projects-page" : ""}`}>
+      <section
+        className={`inner-page section portfolio-category-page${category === "Proyectos" ? " projects-page" : ""}`}
+      >
         <div className="page-width">
           <Reveal>
             <div className="eyebrow">PORTFOLIO / {category.toUpperCase()}</div>

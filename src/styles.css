@@ -913,6 +913,9 @@ h3 {
   margin-top: 18px;
   white-space: pre-line;
 }
+.portfolio-category-page {
+  padding-bottom: 24px;
+}
 .project-detail {
   padding-top: 115px;
   padding-bottom: 30px;
@@ -921,9 +924,8 @@ h3 {
   margin-top: 8px;
 }
 .contact-section-compact {
-  padding-top: 32px;
+  padding-top: 16px;
   padding-bottom: 28px;
-  border-top: 1px solid var(--border);
 }
 .gallery-button {
   display: block;
@@ -1277,8 +1279,11 @@ h3 {
     padding-bottom: 24px;
   }
   .contact-section-compact {
-    padding-top: 30px;
+    padding-top: 14px;
     padding-bottom: 24px;
+  }
+  .portfolio-category-page {
+    padding-bottom: 18px;
   }
   .inner-page .page-title {
     font-size: 52px;
