@@ -14,7 +14,20 @@ export default defineConfig({
     tanstackStart({
       server: { entry: "server" },
     }),
-    nitro({ preset: "vercel" }),
+    nitro({
+      preset: "vercel",
+      vercel: {
+        config: {
+          routes: [
+            {
+              src: "/assets/(.*)",
+              headers: { "cache-control": "public, max-age=0, must-revalidate" },
+              continue: true,
+            },
+          ],
+        },
+      },
+    }),
     viteReact(),
     tailwindcss(),
   ],
