@@ -88,7 +88,7 @@ El sitio incluye la etiqueta de verificación de Google Search Console, metadato
 
 ### Reseñas de Google
 
-El Home muestra las reseñas mediante el widget de Elfsight. El identificador y el script de instalación del widget se encuentran en `src/components/architecture.tsx`; la carga del script se realiza en el navegador.
+El widget de reseñas de Elfsight está implementado en `src/components/architecture.tsx`, pero actualmente no se muestra en el sitio. Para volver a activarlo, agregá `GoogleReviewsSection` a la página de inicio.
 
 📁 Estructura del Proyecto
 ```

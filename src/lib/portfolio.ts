@@ -3,7 +3,6 @@ import estudioPortrait from "@/assets/estudio.jpeg";
 import fachadaPuestaEnValorInterior from "@/assets/FACHADA PUESTA EN VALOR/IMG-20240503-WA0015.jpg";
 import fachadaPuestaEnValorExterior from "@/assets/FACHADA PUESTA EN VALOR/IMG_20240628_180121_273.jpg";
 import banoLucarna from "@/assets/INTERIORES/Baño lucarna.jpg";
-import banoMueble from "@/assets/INTERIORES/20230731_122131.jpg";
 import cocinaIsla from "@/assets/INTERIORES/Cocina + isla.jpg";
 import cocinaIslaDetalle from "@/assets/INTERIORES/Cocina + Isla(1).jpg";
 import cocinaFincas from "@/assets/INTERIORES/Cocina vivienda Fincas.jpg";
@@ -42,6 +41,7 @@ import lote638Exterior from "@/assets/LOTE 638 HS/20231109_153754.jpg";
 import lote638Interior from "@/assets/LOTE 638 HS/20231109_154005.jpg";
 import lote638Perspectiva from "@/assets/LOTE 638 HS/Araujo_o.jpg";
 import lote638Video from "@/assets/LOTE 638 HS/20230928_134747.mp4";
+import lote638FachadaNegra from "@/assets/LOTE 638 HS/Fachada negra y piscina tranquila.png";
 import lamparaCristal from "@/assets/Madesign/Lampara cristal.jpg";
 import lamparaOjal from "@/assets/Madesign/Lampara ojal.jpg";
 import lamparasJapandi from "@/assets/Madesign/Lamparas Japandi.jpg";
@@ -49,6 +49,7 @@ import adrogueBarra from "@/assets/OBRA ADROGUE/Barra de Hierro - Adrogue.jpg";
 import adrogueObra from "@/assets/OBRA ADROGUE/WhatsApp Image 2025-11-20 at 14.06.29.jpeg";
 import viviendaCaba from "@/assets/PROYECTO CABA/11-11.png";
 import lote379 from "@/assets/PROYECTO SL/lote 379 vista lateral izquierda.jpg";
+import lote379Comedor from "@/assets/PROYECTO SL/Comedor diagonal en planta arquitectónica.png";
 
 export { lote610 as heroImage, estudioPortrait as studioImage };
 
@@ -165,8 +166,8 @@ const projectEntries: Project[] = [
     slug: "lote-638",
     name: "Lote 638",
     category: "Proyectos",
-    image: lote638,
-    gallery: [lote638Exterior, lote638Interior, lote638Perspectiva, lote638Video],
+    image: lote638FachadaNegra,
+    gallery: [lote638, lote638Exterior, lote638Interior, lote638Perspectiva, lote638Video],
     details: {
       location: "Pte. Perón, Guernica",
       surface: "175 m2",
@@ -182,6 +183,9 @@ const projectEntries: Project[] = [
     image: adrogueObra,
     gallery: [adrogueBarra],
     details: {
+      location: "Adrogué",
+      surface: "20 m2",
+      year: "2025",
       description:
         "Se pensó en un espacio de recreación con estructura de hierro negro y una barra de madera de eucalipto, junto a un área de servicio.",
     },
@@ -218,6 +222,10 @@ const projectEntries: Project[] = [
     category: "Proyectos",
     image: fachadaPuestaEnValor,
     gallery: [fachadaPuestaEnValorInterior, fachadaPuestaEnValorExterior],
+    details: {
+      location: "Burzaco",
+      year: "2026",
+    },
   },
   {
     slug: "vivienda-caba",
@@ -226,6 +234,8 @@ const projectEntries: Project[] = [
     image: viviendaCaba,
     gallery: [],
     details: {
+      surface: "180 m2",
+      year: "2026",
       description:
         "Vivienda entre medianeras, organizada en torno a un patio central que favorece el ingreso de luz natural y la ventilación de los ambientes, incorporando una cochera pasante.\n\nEl proyecto se desarrolla en tres plantas. En planta baja se ubica el área social, pensada bajo un concepto abierto e integrado, en vinculación con el patio.\n\nEn el primer piso se desarrolla el área privada, compuesta por cuatro dormitorios y un balcón hacia el frente. En el segundo piso se encuentra el salón de usos múltiples (SUM), en conexión con una amplia terraza apergolada, pensada para el encuentro y el disfrute al aire libre.\n\nLa propuesta arquitectónica busca optimizar el aprovechamiento del terreno, conjugando funcionalidad, luminosidad y calidad espacial dentro del entorno urbano.",
     },
@@ -235,21 +245,28 @@ const projectEntries: Project[] = [
     name: "Lote 379",
     category: "Proyectos",
     image: lote379,
-    gallery: [],
+    gallery: [lote379Comedor],
+    details: {
+      surface: "150 m2",
+      year: "2021",
+      typology: "Quincho",
+      description:
+        "Este proyecto fue concebido para una pareja que decidió dejar atrás el ritmo de la ciudad y comenzar una nueva etapa en contacto con la naturaleza, buscando un lugar cálido, tranquilo y confortable.\n\nLa vivienda se desarrolla íntegramente en una planta y cuenta con dos dormitorios, uno de ellos en suite. El área social integra la cocina y el comedor en un espacio abierto, en conexión directa con la galería y la piscina.\n\nEl diseño busca generar una relación fluida entre el interior y el exterior, privilegiando el confort y el disfrute cotidiano del entorno natural.",
+    },
   },
   {
     slug: "cocinas",
     name: "Cocinas",
     category: "Interiores",
-    image: cocinaIsla,
-    gallery: [cocinaFincas, cocinaIslaDetalle, cocinaSolano, organizadorInterior],
+    image: cocinaIslaDetalle,
+    gallery: [cocinaIsla, cocinaFincas, cocinaSolano, organizadorInterior],
   },
   {
     slug: "banos",
     name: "Baños",
     category: "Interiores",
     image: banoLucarna,
-    gallery: [banoMueble],
+    gallery: [],
   },
   {
     slug: "lamparas-de-diseno",
@@ -275,7 +292,7 @@ export const projects = projectEntries.map((project) => {
       ...project.details,
       location:
         project.details?.location ?? projectLocationOverrides[project.slug] ?? "San Vicente",
-      typology: "Vivienda unifamiliar",
+      typology: project.details?.typology ?? "Vivienda unifamiliar",
     },
   };
 });

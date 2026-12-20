@@ -17,7 +17,7 @@ function InteriorsPage() {
   return (
     <PortfolioCategoryPage
       category="Interiores"
-      title="Interiores."
+      title="Interiores"
       description="Cocinas y baños."
     />
   );

@@ -880,7 +880,10 @@ export function ProjectsSection() {
 export function ContactSection({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState("");
   return (
-    <section className={`section${compact ? " project-contact" : ""}`} id="consulta">
+    <section
+      className={`section${compact ? " contact-section-compact" : ""}`}
+      id="consulta"
+    >
       <div className="page-width contact-grid">
         <Reveal>
           <div className="eyebrow">CONTACTO</div>
@@ -1003,7 +1006,7 @@ export function ProjectsPage() {
   return (
     <PortfolioCategoryPage
       category="Proyectos"
-      title="Proyectos."
+      title="Proyectos"
       description="Explorá nuestra colección de proyectos de arquitectura, donde cada diseño refleja nuestra pasión por crear espacios funcionales y estéticamente atractivos."
     />
   );
@@ -1035,7 +1038,7 @@ export function PortfolioCategoryPage({
           </div>
         </div>
       </section>
-      <ContactSection />
+      <ContactSection compact />
     </SiteShell>
   );
 }

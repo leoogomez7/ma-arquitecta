@@ -17,7 +17,7 @@ function MADesignPage() {
   return (
     <PortfolioCategoryPage
       category="MADesign"
-      title="MADesign."
+      title="MADesign"
       description="Lámparas de diseño."
     />
   );

@@ -920,9 +920,10 @@ h3 {
 .project-detail .page-title {
   margin-top: 8px;
 }
-.project-contact {
+.contact-section-compact {
   padding-top: 32px;
   padding-bottom: 28px;
+  border-top: 1px solid var(--border);
 }
 .gallery-button {
   display: block;
@@ -1275,7 +1276,7 @@ h3 {
     padding-top: 88px;
     padding-bottom: 24px;
   }
-  .project-contact {
+  .contact-section-compact {
     padding-top: 30px;
     padding-bottom: 24px;
   }

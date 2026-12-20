@@ -51,6 +51,21 @@ describe("Portfolio collections", () => {
     expect(detailsBySlug["lote-629"]).toMatchObject({ surface: "180 m2", year: "2019" });
     expect(detailsBySlug["jose-marmol"]).toMatchObject({ surface: "70 m2", year: "2021" });
     expect(detailsBySlug["longchamps"]).toMatchObject({ surface: "180 m2", year: "2018" });
+    expect(detailsBySlug["adrogue"]).toMatchObject({
+      location: "Adrogué",
+      surface: "20 m2",
+      year: "2025",
+    });
+    expect(detailsBySlug["vivienda-caba"]).toMatchObject({ surface: "180 m2", year: "2026" });
+    expect(detailsBySlug["fachada-puesta-en-valor"]).toMatchObject({
+      location: "Burzaco",
+      year: "2026",
+    });
+    expect(detailsBySlug["lote-379"]).toMatchObject({
+      surface: "150 m2",
+      year: "2021",
+      typology: "Quincho",
+    });
   });
   it("uses the supplied location and typology for every housing project", () => {
     const homes = projectsForCategory("Proyectos");
@@ -58,7 +73,8 @@ describe("Portfolio collections", () => {
     expect(
       homes.every(
         (project) =>
-          project.details?.typology === "Vivienda unifamiliar" &&
+          (project.details?.typology === "Vivienda unifamiliar" ||
+            (project.slug === "lote-379" && project.details?.typology === "Quincho")) &&
           project.details.location !== undefined,
       ),
     ).toBe(true);
@@ -95,6 +111,7 @@ describe("Portfolio collections", () => {
       "longchamps",
       "jose-marmol",
       "vivienda-caba",
+      "lote-379",
     ]);
   });
   it("lists the requested projects, interiors and design collection", () => {
@@ -123,7 +140,7 @@ describe("Portfolio collections", () => {
     ]);
   });
 
-  it("includes the newly supplied HEIC images, bathroom photo and project videos", () => {
+  it("orders requested images, removes the retired bathroom photo and keeps project videos", () => {
     const projectsBySlug = Object.fromEntries(
       projectsForCategory("Proyectos").map((project) => [project.slug, project]),
     );
@@ -142,6 +159,13 @@ describe("Portfolio collections", () => {
       expect.stringContaining("Lote%2031%20PA%20web.jpg"),
       expect.stringContaining("Lote%2031%20PB%20web.jpg"),
     ]);
+    expect(projectsBySlug["lote-638"]?.image).toContain(
+      "Fachada%20negra%20y%20piscina%20tranquila.png",
+    );
+    expect(projectsBySlug["lote-638"]?.gallery[0]).toContain("638.jpeg");
+    expect(projectsBySlug["lote-379"]?.gallery[0]).toContain(
+      "Comedor%20diagonal%20en%20planta%20arquitect%C3%B3nica.png",
+    );
     expect(projectsBySlug["adrogue"]?.image).toContain(
       "WhatsApp%20Image%202025-11-20%20at%2014.06.29.jpeg",
     );
@@ -150,10 +174,16 @@ describe("Portfolio collections", () => {
     );
     expect(projectsBySlug["lote-610"]?.gallery).toContainEqual(expect.stringMatching(/\.mp4$/));
     expect(projectsBySlug["lote-638"]?.gallery).toContainEqual(expect.stringMatching(/\.mp4$/));
-    expect(interiors.find((project) => project.slug === "banos")?.gallery).toHaveLength(1);
+    expect(interiors.find((project) => project.slug === "banos")?.gallery).toHaveLength(0);
+    expect(interiors.find((project) => project.slug === "banos")?.image).not.toContain(
+      "20230731_122131.jpg",
+    );
     expect(projectsForCategory("MADesign")[0]?.gallery).toHaveLength(2);
+    expect(interiors.find((project) => project.slug === "cocinas")?.image).toContain(
+      "Cocina%20+%20Isla(1).jpg",
+    );
     expect(interiors.find((project) => project.slug === "cocinas")?.gallery[0]).toContain(
-      "Cocina%20vivienda%20Fincas.jpg",
+      "Cocina%20+%20isla.jpg",
     );
   });
 });
