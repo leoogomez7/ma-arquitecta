@@ -913,7 +913,7 @@ h3 {
   margin-top: 18px;
   white-space: pre-line;
 }
-.portfolio-category-page {
+.portfolio-category-list {
   padding-bottom: 24px;
 }
 .project-detail {
@@ -1282,7 +1282,7 @@ h3 {
     padding-top: 14px;
     padding-bottom: 24px;
   }
-  .portfolio-category-page {
+  .portfolio-category-list {
     padding-bottom: 18px;
   }
   .inner-page .page-title {

@@ -1022,7 +1022,7 @@ export function PortfolioCategoryPage({
   return (
     <SiteShell>
       <section
-        className={`inner-page section portfolio-category-page${category === "Proyectos" ? " projects-page" : ""}`}
+        className={`inner-page section portfolio-category-list${category === "Proyectos" ? " projects-page" : ""}`}
       >
         <div className="page-width">
           <Reveal>
