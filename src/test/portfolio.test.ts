@@ -55,16 +55,18 @@ describe("Portfolio collections", () => {
       location: "Adrogué",
       surface: "20 m2",
       year: "2025",
+      typology: "Quincho",
     });
     expect(detailsBySlug["vivienda-caba"]).toMatchObject({ surface: "180 m2", year: "2026" });
     expect(detailsBySlug["fachada-puesta-en-valor"]).toMatchObject({
       location: "Burzaco",
+      surface: "35 m2",
       year: "2026",
     });
     expect(detailsBySlug["lote-379"]).toMatchObject({
       surface: "150 m2",
       year: "2021",
-      typology: "Quincho",
+      typology: "Vivienda unifamiliar",
     });
   });
   it("uses the supplied location and typology for every housing project", () => {
@@ -74,7 +76,7 @@ describe("Portfolio collections", () => {
       homes.every(
         (project) =>
           (project.details?.typology === "Vivienda unifamiliar" ||
-            (project.slug === "lote-379" && project.details?.typology === "Quincho")) &&
+            (project.slug === "adrogue" && project.details?.typology === "Quincho")) &&
           project.details.location !== undefined,
       ),
     ).toBe(true);

@@ -186,6 +186,7 @@ const projectEntries: Project[] = [
       location: "Adrogué",
       surface: "20 m2",
       year: "2025",
+      typology: "Quincho",
       description:
         "Se pensó en un espacio de recreación con estructura de hierro negro y una barra de madera de eucalipto, junto a un área de servicio.",
     },
@@ -224,6 +225,7 @@ const projectEntries: Project[] = [
     gallery: [fachadaPuestaEnValorInterior, fachadaPuestaEnValorExterior],
     details: {
       location: "Burzaco",
+      surface: "35 m2",
       year: "2026",
     },
   },
@@ -249,7 +251,7 @@ const projectEntries: Project[] = [
     details: {
       surface: "150 m2",
       year: "2021",
-      typology: "Quincho",
+      typology: "Vivienda unifamiliar",
       description:
         "Este proyecto fue concebido para una pareja que decidió dejar atrás el ritmo de la ciudad y comenzar una nueva etapa en contacto con la naturaleza, buscando un lugar cálido, tranquilo y confortable.\n\nLa vivienda se desarrolla íntegramente en una planta y cuenta con dos dormitorios, uno de ellos en suite. El área social integra la cocina y el comedor en un espacio abierto, en conexión directa con la galería y la piscina.\n\nEl diseño busca generar una relación fluida entre el interior y el exterior, privilegiando el confort y el disfrute cotidiano del entorno natural.",
     },
