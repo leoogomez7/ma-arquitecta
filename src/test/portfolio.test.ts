@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageMeta, projectsForCategory } from "@/lib/portfolio";
+import { pageMeta, projectsForCategory, siteOrigin } from "@/lib/portfolio";
 import { contactConfig, createWhatsAppConsultationLink } from "@/lib/contact";
 describe("Portfolio collections", () => {
   it("uses page-specific titles, descriptions and canonical URLs", () => {
@@ -10,7 +10,7 @@ describe("Portfolio collections", () => {
     expect(meta.meta).toContainEqual({ name: "description", content: "Descripción" });
     expect(meta.links).toContainEqual({
       rel: "canonical",
-      href: "https://ma-arquitecta.vercel.app/pagina",
+      href: `${siteOrigin}/pagina`,
     });
   });
   it("lists all housing projects in the requested order with matching local images", () => {

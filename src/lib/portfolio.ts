@@ -302,7 +302,7 @@ export const projects = projectEntries.map((project) => {
 export const projectsForCategory = (category: ProjectCategory) =>
   projects.filter((project) => project.category === category);
 
-export const siteOrigin = "https://ma-arquitecta.vercel.app";
+export const siteOrigin = "https://www.madesignarq.com.ar";
 
 export const pageMeta = (title: string, description: string, pathname: string) => {
   const pageTitle = `${title} | MA Arquitectura & Construcción`;
