@@ -169,10 +169,13 @@ describe("Portfolio collections", () => {
       "Comedor%20diagonal%20en%20planta%20arquitect%C3%B3nica.png",
     );
     expect(projectsBySlug["adrogue"]?.image).toContain(
-      "WhatsApp%20Image%202025-11-20%20at%2014.06.29.jpeg",
+      "Barra%20de%20Hierro%20-%20Adrogue.jpg",
     );
     expect(projectsBySlug["adrogue"]?.gallery[0]).toContain(
-      "Barra%20de%20Hierro%20-%20Adrogue.jpg",
+      "WhatsApp%20Image%202025-11-20%20at%2014.06.29.jpeg",
+    );
+    expect(projectsBySlug["longchamps"]?.image).toContain(
+      "Casa%20entre%20%C3%A1rboles%20y%20paisaje.png",
     );
     expect(projectsBySlug["lote-610"]?.gallery).toContainEqual(expect.stringMatching(/\.mp4$/));
     expect(projectsBySlug["lote-638"]?.gallery).toContainEqual(expect.stringMatching(/\.mp4$/));

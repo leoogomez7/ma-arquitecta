@@ -12,7 +12,7 @@ import joseMarmolContrafachada from "@/assets/JOSE MARMOL/Contrafachada Jose mar
 import joseMarmolFachada from "@/assets/JOSE MARMOL/Fachada Jose marmol.jpg";
 import joseMarmolLateral from "@/assets/JOSE MARMOL/vista lateral izquierda Jose marmol.jpg";
 import longchampsEstructura from "@/assets/LONGCHAMPS/estructura.jpg";
-import longchampsFachada from "@/assets/LONGCHAMPS/Longchamps.jpg";
+import longchampsPaisaje from "@/assets/LONGCHAMPS/Casa entre árboles y paisaje.png";
 import lote1191 from "@/assets/LOTE 1191 SC/fachada 1191.jpeg";
 import lote1191OtraVista from "@/assets/LOTE 1191 SC/Copia-de-IMG_5887.jpg";
 import lote1191ContraFachada from "@/assets/LOTE 1191 SC/IMG_5918.jpg";
@@ -180,8 +180,8 @@ const projectEntries: Project[] = [
     slug: "adrogue",
     name: "Adrogué",
     category: "Proyectos",
-    image: adrogueObra,
-    gallery: [adrogueBarra],
+    image: adrogueBarra,
+    gallery: [adrogueObra],
     details: {
       location: "Adrogué",
       surface: "20 m2",
@@ -195,7 +195,7 @@ const projectEntries: Project[] = [
     slug: "longchamps",
     name: "Longchamps",
     category: "Proyectos",
-    image: longchampsFachada,
+    image: longchampsPaisaje,
     gallery: [longchampsEstructura],
     details: {
       surface: "180 m2",
