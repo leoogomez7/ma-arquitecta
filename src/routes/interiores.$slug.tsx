@@ -17,6 +17,7 @@ export const Route = createFileRoute("/interiores/$slug")({
         ? `Conocé ${loaderData.name}, un proyecto de interiorismo de MA Arquitectura & Construcción.`
         : "Proyectos de interiorismo de MA Arquitectura & Construcción.",
       loaderData ? projectPath(loaderData) : "/interiores",
+      loaderData?.image,
     ),
   component: InteriorDetail,
 });

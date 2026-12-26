@@ -1,3 +1,4 @@
+import logo from "@/assets/logo.png";
 import fachadaPuestaEnValor from "@/assets/FACHADA PUESTA EN VALOR/Vivienda Azopardo.png";
 import estudioPortrait from "@/assets/estudio.jpeg";
 import fachadaPuestaEnValorInterior from "@/assets/FACHADA PUESTA EN VALOR/IMG-20240503-WA0015.jpg";
@@ -326,21 +327,30 @@ export const projectPath = (project: Project) => {
 
 export const siteOrigin = "https://www.madesignarq.com.ar";
 
-export const pageMeta = (title: string, description: string, pathname: string) => {
+export const pageMeta = (
+  title: string,
+  description: string,
+  pathname: string,
+  socialImage = logo,
+) => {
   const pageTitle =
     pathname === "/"
       ? "MA Arquitectura & Construcción"
       : `${title} | MA Arquitectura & Construcción`;
   const canonicalUrl = new URL(pathname, siteOrigin).toString();
+  const socialImageUrl = new URL(socialImage, siteOrigin).toString();
   return {
     meta: [
       { title: pageTitle },
       { name: "description", content: description },
+      { property: "og:site_name", content: "MA Arquitectura & Construcción" },
       { property: "og:title", content: pageTitle },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl },
+      { property: "og:image", content: socialImageUrl },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: socialImageUrl },
     ],
     links: [{ rel: "canonical", href: canonicalUrl }],
   };

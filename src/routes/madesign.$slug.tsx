@@ -17,6 +17,7 @@ export const Route = createFileRoute("/madesign/$slug")({
         ? `Conocé ${loaderData.name}, una colección de diseño de MA Arquitectura & Construcción.`
         : "Proyectos de diseño de MA Arquitectura & Construcción.",
       loaderData ? projectPath(loaderData) : "/madesign",
+      loaderData?.image,
     ),
   component: MADesignDetail,
 });

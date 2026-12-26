@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/LOGO 2025.png";
+import logo from "@/assets/logo.png";
 import {
   projectsForCategory,
   projectDetailRoute,
