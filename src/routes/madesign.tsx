@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/portfolio";
 export const Route = createFileRoute("/madesign")({
   head: () =>
     pageMeta(
-      "MADesign | Lámparas de diseño",
+      "MADesign",
       "Lámparas de diseño creadas por MA Arquitectura & Construcción para sumar identidad, luz y carácter a cada espacio.",
       "/madesign",
     ),
@@ -15,10 +15,6 @@ export const Route = createFileRoute("/madesign")({
 
 function MADesignPage() {
   return (
-    <PortfolioCategoryPage
-      category="MADesign"
-      title="MADesign"
-      description="Lámparas de diseño."
-    />
+    <PortfolioCategoryPage category="MADesign" title="MADesign" description="Lámparas de diseño." />
   );
 }

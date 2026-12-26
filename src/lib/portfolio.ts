@@ -302,10 +302,35 @@ export const projects = projectEntries.map((project) => {
 export const projectsForCategory = (category: ProjectCategory) =>
   projects.filter((project) => project.category === category);
 
+export const projectDetailRoute = (
+  project: Project,
+): "/proyectos/$slug" | "/interiores/$slug" | "/madesign/$slug" => {
+  switch (project.category) {
+    case "Interiores":
+      return "/interiores/$slug";
+    case "MADesign":
+      return "/madesign/$slug";
+    default:
+      return "/proyectos/$slug";
+  }
+};
+
+export const projectPath = (project: Project) => {
+  const categoryPath: Record<ProjectCategory, string> = {
+    Proyectos: "proyectos",
+    Interiores: "interiores",
+    MADesign: "madesign",
+  };
+  return `/${categoryPath[project.category]}/${project.slug}`;
+};
+
 export const siteOrigin = "https://www.madesignarq.com.ar";
 
 export const pageMeta = (title: string, description: string, pathname: string) => {
-  const pageTitle = `${title} | MA Arquitectura & Construcción`;
+  const pageTitle =
+    pathname === "/"
+      ? "MA Arquitectura & Construcción"
+      : `${title} | MA Arquitectura & Construcción`;
   const canonicalUrl = new URL(pathname, siteOrigin).toString();
   return {
     meta: [

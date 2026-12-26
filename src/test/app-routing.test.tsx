@@ -23,5 +23,10 @@ describe("App routing", () => {
     }
 
     expect(router.matchRoutes("/proyectos/lote-379").at(-1)?.routeId).toBe("/proyectos/$slug");
+    expect(router.matchRoutes("/interiores/cocinas").at(-1)?.routeId).toBe("/interiores/$slug");
+    expect(router.matchRoutes("/interiores/banos").at(-1)?.routeId).toBe("/interiores/$slug");
+    expect(router.matchRoutes("/madesign/lamparas-de-diseno").at(-1)?.routeId).toBe(
+      "/madesign/$slug",
+    );
   });
 });

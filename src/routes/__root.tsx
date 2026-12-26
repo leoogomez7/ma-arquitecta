@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+import favicon from "@/assets/LOGO 2025 favicon.png";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -89,6 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Arquitectura & Construcción. Diseñamos espacios con identidad.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "MA Arquitectura & Construcción" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -96,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: favicon, type: "image/png", sizes: "192x192" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

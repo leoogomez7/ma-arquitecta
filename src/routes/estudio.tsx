@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/portfolio";
 export const Route = createFileRoute("/estudio")({
   head: () =>
     pageMeta(
-      "El estudio",
+      "Estudio",
       "Conocé a Mercedes Araujo y la mirada de MA Arquitectura & Construcción: arquitectura, interiorismo y diseño de espacios con identidad.",
       "/estudio",
     ),

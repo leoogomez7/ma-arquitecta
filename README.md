@@ -2,7 +2,7 @@
 
 **MA Arquitectura & Construcción** es una aplicación web moderna, cuidada y ágil diseñada para presentar, organizar y difundir proyectos de arquitectura, diseño de espacios, dirección de obra y servicios profesionales. El proyecto combina una estética visual limpia, sobria y profesional con una experiencia de usuario (UX) fluida, orientada a transmitir credibilidad y facilitar el contacto de clientes, estudios o interesados en obras y asesoramiento arquitectónico.
 
-🌐 **Sitio Web:** `ma-arquitecta.vercel.app`
+🌐 **Sitio Web:** `https://www.madesignarq.com.ar`
 
 ---
 
@@ -84,7 +84,7 @@ bun run build
 
 ### Indexación en Google
 
-El sitio incluye la etiqueta de verificación de Google Search Console, metadatos por página y un sitemap en `/sitemap.xml`. `robots.txt` permite el rastreo y declara el sitemap. Después de desplegar, verifica la propiedad en Search Console y envía `https://ma-arquitecta.vercel.app/sitemap.xml` desde la sección **Sitemaps**. La indexación y su tiempo dependen de Google.
+El sitio incluye la etiqueta de verificación de Google Search Console, metadatos por página y un sitemap en `/sitemap.xml`. `robots.txt` permite el rastreo y declara el sitemap. Después de desplegar, verifica la propiedad `https://www.madesignarq.com.ar` en Search Console y envía `https://www.madesignarq.com.ar/sitemap.xml` desde la sección **Sitemaps**. El dominio `ma-arquitecta.vercel.app` redirige al dominio oficial. La indexación y su tiempo dependen de Google.
 
 ### Reseñas de Google
 

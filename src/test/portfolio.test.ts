@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageMeta, projectsForCategory, siteOrigin } from "@/lib/portfolio";
+import { pageMeta, projectPath, projectsForCategory, siteOrigin } from "@/lib/portfolio";
 import { contactConfig, createWhatsAppConsultationLink } from "@/lib/contact";
 describe("Portfolio collections", () => {
   it("uses page-specific titles, descriptions and canonical URLs", () => {
@@ -11,6 +11,15 @@ describe("Portfolio collections", () => {
     expect(meta.links).toContainEqual({
       rel: "canonical",
       href: `${siteOrigin}/pagina`,
+    });
+  });
+  it("uses the brand name as the homepage title", () => {
+    const meta = pageMeta("Arquitectura & Construcción", "Descripción", "/");
+
+    expect(meta.meta).toContainEqual({ title: "MA Arquitectura & Construcción" });
+    expect(meta.meta).toContainEqual({
+      property: "og:title",
+      content: "MA Arquitectura & Construcción",
     });
   });
   it("lists all housing projects in the requested order with matching local images", () => {
@@ -142,6 +151,12 @@ describe("Portfolio collections", () => {
     ]);
   });
 
+  it("uses category-specific detail paths for interiors and MADesign", () => {
+    expect(projectPath(projectsForCategory("Interiores")[0]!)).toBe("/interiores/cocinas");
+    expect(projectPath(projectsForCategory("Interiores")[1]!)).toBe("/interiores/banos");
+    expect(projectPath(projectsForCategory("MADesign")[0]!)).toBe("/madesign/lamparas-de-diseno");
+  });
+
   it("orders requested images, removes the retired bathroom photo and keeps project videos", () => {
     const projectsBySlug = Object.fromEntries(
       projectsForCategory("Proyectos").map((project) => [project.slug, project]),
@@ -168,9 +183,7 @@ describe("Portfolio collections", () => {
     expect(projectsBySlug["lote-379"]?.gallery[0]).toContain(
       "Comedor%20diagonal%20en%20planta%20arquitect%C3%B3nica.png",
     );
-    expect(projectsBySlug["adrogue"]?.image).toContain(
-      "Barra%20de%20Hierro%20-%20Adrogue.jpg",
-    );
+    expect(projectsBySlug["adrogue"]?.image).toContain("Barra%20de%20Hierro%20-%20Adrogue.jpg");
     expect(projectsBySlug["adrogue"]?.gallery[0]).toContain(
       "WhatsApp%20Image%202025-11-20%20at%2014.06.29.jpeg",
     );

@@ -25,9 +25,11 @@ import {
 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/LOGO 2025.jpg";
+import logo from "@/assets/LOGO 2025.png";
 import {
   projectsForCategory,
+  projectDetailRoute,
+  projectPath,
   heroImage,
   studioImage,
   type Project,
@@ -48,7 +50,7 @@ const nav: NavItem[] = [
 ];
 
 function categoryLinkIsActive(category: ProjectCategory, pathname: string) {
-  return projectsForCategory(category).some((project) => pathname === `/proyectos/${project.slug}`);
+  return projectsForCategory(category).some((project) => pathname === projectPath(project));
 }
 
 function isVideoMedia(media: string) {
@@ -281,7 +283,7 @@ export function SiteShell({
                     {projectsForCategory(activeCategory.category).map((project) => (
                       <Link
                         key={project.slug}
-                        to="/proyectos/$slug"
+                        to={projectDetailRoute(project)}
                         params={{ slug: project.slug }}
                         onClick={() => setOpenCategory(null)}
                         className="nav-panel-item"
@@ -364,7 +366,7 @@ export function SiteShell({
                             {projectsForCategory(category).map((project) => (
                               <Link
                                 key={project.slug}
-                                to="/proyectos/$slug"
+                                to={projectDetailRoute(project)}
                                 params={{ slug: project.slug }}
                                 onClick={() => {
                                   setMenu(false);
@@ -813,7 +815,7 @@ export function ProjectItem({ project, index = 0 }: { project: Project; index?: 
       )}
       <div className="project-info">
         <h3>
-          <Link to="/proyectos/$slug" params={{ slug: project.slug }}>
+          <Link to={projectDetailRoute(project)} params={{ slug: project.slug }}>
             {project.name}
           </Link>
         </h3>

@@ -6,6 +6,20 @@ import { nitro } from "nitro/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
+type HostRedirectRoute = {
+  src: string;
+  has: { type: "host"; value: string }[];
+  status: number;
+  headers: Record<string, string>;
+};
+
+const vercelHostRedirect = (src: string, destination: string): HostRedirectRoute => ({
+  src,
+  has: [{ type: "host", value: "ma-arquitecta.vercel.app" }],
+  status: 308,
+  headers: { Location: destination },
+});
+
 export default defineConfig({
   resolve: {
     tsconfigPaths: true,
@@ -18,7 +32,9 @@ export default defineConfig({
       preset: "vercel",
       vercel: {
         config: {
+          version: 3,
           routes: [
+            vercelHostRedirect("^/(.*)$", "https://www.madesignarq.com.ar/$1"),
             {
               src: "/assets/(.*)",
               headers: { "cache-control": "public, max-age=0, must-revalidate" },

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { projects, siteOrigin } from "@/lib/portfolio";
+import { projects, projectPath, siteOrigin } from "@/lib/portfolio";
 
 const sitemap = readFileSync(resolve(process.cwd(), "public", "sitemap.xml"), "utf8");
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
@@ -17,7 +17,7 @@ describe("Search engine indexing", () => {
         `${siteOrigin}/interiores`,
         `${siteOrigin}/madesign`,
         `${siteOrigin}/contacto`,
-        ...projects.map((project) => `${siteOrigin}/proyectos/${project.slug}`),
+        ...projects.map((project) => `${siteOrigin}${projectPath(project)}`),
       ]),
     );
     expect(new Set(sitemapUrls).size).toBe(sitemapUrls.length);

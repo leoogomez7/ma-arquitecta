@@ -15,6 +15,8 @@ import { Route as EstudioRouteImport } from './routes/estudio'
 import { Route as InterioresRouteImport } from './routes/interiores'
 import { Route as MadesignRouteImport } from './routes/madesign'
 import { Route as ProyectosRouteImport } from './routes/proyectos'
+import { Route as InterioresSlugRouteImport } from './routes/interiores.$slug'
+import { Route as MadesignSlugRouteImport } from './routes/madesign.$slug'
 import { Route as ProyectosIndexRouteImport } from './routes/proyectos.index'
 import { Route as ProyectosSlugRouteImport } from './routes/proyectos.$slug'
 
@@ -48,6 +50,16 @@ const ProyectosRoute = ProyectosRouteImport.update({
   path: '/proyectos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InterioresSlugRoute = InterioresSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => InterioresRoute,
+} as any)
+const MadesignSlugRoute = MadesignSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => MadesignRoute,
+} as any)
 const ProyectosIndexRoute = ProyectosIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -63,9 +75,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/estudio': typeof EstudioRoute
-  '/interiores': typeof InterioresRoute
-  '/madesign': typeof MadesignRoute
+  '/interiores': typeof InterioresRouteWithChildren
+  '/madesign': typeof MadesignRouteWithChildren
   '/proyectos': typeof ProyectosRouteWithChildren
+  '/interiores/$slug': typeof InterioresSlugRoute
+  '/madesign/$slug': typeof MadesignSlugRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
   '/proyectos/': typeof ProyectosIndexRoute
 }
@@ -73,8 +87,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/estudio': typeof EstudioRoute
-  '/interiores': typeof InterioresRoute
-  '/madesign': typeof MadesignRoute
+  '/interiores': typeof InterioresRouteWithChildren
+  '/madesign': typeof MadesignRouteWithChildren
+  '/interiores/$slug': typeof InterioresSlugRoute
+  '/madesign/$slug': typeof MadesignSlugRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
   '/proyectos': typeof ProyectosIndexRoute
 }
@@ -83,9 +99,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/estudio': typeof EstudioRoute
-  '/interiores': typeof InterioresRoute
-  '/madesign': typeof MadesignRoute
+  '/interiores': typeof InterioresRouteWithChildren
+  '/madesign': typeof MadesignRouteWithChildren
   '/proyectos': typeof ProyectosRouteWithChildren
+  '/interiores/$slug': typeof InterioresSlugRoute
+  '/madesign/$slug': typeof MadesignSlugRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
   '/proyectos/': typeof ProyectosIndexRoute
 }
@@ -98,6 +116,8 @@ export interface FileRouteTypes {
     | '/interiores'
     | '/madesign'
     | '/proyectos'
+    | '/interiores/$slug'
+    | '/madesign/$slug'
     | '/proyectos/$slug'
     | '/proyectos/'
   fileRoutesByTo: FileRoutesByTo
@@ -107,6 +127,8 @@ export interface FileRouteTypes {
     | '/estudio'
     | '/interiores'
     | '/madesign'
+    | '/interiores/$slug'
+    | '/madesign/$slug'
     | '/proyectos/$slug'
     | '/proyectos'
   id:
@@ -117,6 +139,8 @@ export interface FileRouteTypes {
     | '/interiores'
     | '/madesign'
     | '/proyectos'
+    | '/interiores/$slug'
+    | '/madesign/$slug'
     | '/proyectos/$slug'
     | '/proyectos/'
   fileRoutesById: FileRoutesById
@@ -125,8 +149,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactoRoute: typeof ContactoRoute
   EstudioRoute: typeof EstudioRoute
-  InterioresRoute: typeof InterioresRoute
-  MadesignRoute: typeof MadesignRoute
+  InterioresRoute: typeof InterioresRouteWithChildren
+  MadesignRoute: typeof MadesignRouteWithChildren
   ProyectosRoute: typeof ProyectosRouteWithChildren
 }
 
@@ -174,6 +198,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProyectosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/interiores/$slug': {
+      id: '/interiores/$slug'
+      path: '/$slug'
+      fullPath: '/interiores/$slug'
+      preLoaderRoute: typeof InterioresSlugRouteImport
+      parentRoute: typeof InterioresRoute
+    }
+    '/madesign/$slug': {
+      id: '/madesign/$slug'
+      path: '/$slug'
+      fullPath: '/madesign/$slug'
+      preLoaderRoute: typeof MadesignSlugRouteImport
+      parentRoute: typeof MadesignRoute
+    }
     '/proyectos/': {
       id: '/proyectos/'
       path: '/'
@@ -190,6 +228,30 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface InterioresRouteChildren {
+  InterioresSlugRoute: typeof InterioresSlugRoute
+}
+
+const InterioresRouteChildren: InterioresRouteChildren = {
+  InterioresSlugRoute: InterioresSlugRoute,
+}
+
+const InterioresRouteWithChildren = InterioresRoute._addFileChildren(
+  InterioresRouteChildren,
+)
+
+interface MadesignRouteChildren {
+  MadesignSlugRoute: typeof MadesignSlugRoute
+}
+
+const MadesignRouteChildren: MadesignRouteChildren = {
+  MadesignSlugRoute: MadesignSlugRoute,
+}
+
+const MadesignRouteWithChildren = MadesignRoute._addFileChildren(
+  MadesignRouteChildren,
+)
 
 interface ProyectosRouteChildren {
   ProyectosSlugRoute: typeof ProyectosSlugRoute
@@ -209,8 +271,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactoRoute: ContactoRoute,
   EstudioRoute: EstudioRoute,
-  InterioresRoute: InterioresRoute,
-  MadesignRoute: MadesignRoute,
+  InterioresRoute: InterioresRouteWithChildren,
+  MadesignRoute: MadesignRouteWithChildren,
   ProyectosRoute: ProyectosRouteWithChildren,
 }
 export const routeTree = rootRouteImport
